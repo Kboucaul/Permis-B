@@ -1,5 +1,6 @@
 // ─── Noyau : icônes, raccourcis, état de l'élève, sauvegarde ───
 const IC = {
+  pin:'<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
   book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/>',
   wheel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M3.4 10.5l6.3.8M20.6 10.500l-6.3.8M12 14.400V21"/>',
   car:'<path d="M3 16v-4l2.5-5.500A2 2 0 0 1 7.3 5.300h9.400a2 2 0 0 1 1.8 1.200L21 12v4zM3 12h18M5 16v3M19 16v3M7 14h.01M17 14h.01"/>',

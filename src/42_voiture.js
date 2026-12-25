@@ -4,7 +4,7 @@ const biteOf = p => { const t = clamp((0.64 - p) / 0.36, 0, 1); return t * t * (
 // Quatre caractères de voiture : masse, puissance, adhérence, hauteur des yeux, moteur
 const AUTOS = {
   citadine: { n: 'Citadine', d: 'Légère et facile, comme à l\'auto-école', col: '#d8343c', m: 1180, p: 74000, f: 5400, g: 1, eye: 1.24, snd: 'ess', tq: 1, sc: [1, 1, 1] },
-  coupe: { n: 'Coupé sport', d: 'Basse, vive, elle colle à la route', col: '#1f4fa8', m: 1290, p: 175000, f: 8600, g: 1.12, eye: 1.08, snd: 'sport', tq: 1.75, sc: [1.03, 0.86, 1.03] },
+  coupe: { n: 'Coupé sport', d: 'Basse, vive, elle colle à la route', col: '#1f4fa8', m: 1290, p: 175000, f: 8600, g: 1.12, eye: 1.08, snd: 'sport', tq: 1.75, sc: [0.94, 0.9, 1] },
   van: { n: 'Van aménagé', d: 'Haut perché, lourd, on prend son temps', col: '#5b9a8b', m: 1950, p: 92000, f: 6800, g: 0.9, eye: 1.72, snd: 'diesel', tq: 1.6, sc: [1, 1, 1] },
   elec: { n: 'Électrique', d: 'Silencieuse, elle freine quand tu lèves le pied', col: '#e9e9ec', m: 1520, p: 140000, f: 7600, g: 1.02, eye: 1.26, snd: 'elec', tq: 1, sc: [1, 1.03, 1] }
 };

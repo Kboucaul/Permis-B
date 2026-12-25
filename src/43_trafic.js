@@ -4,7 +4,7 @@ class Town { // P = voiture du joueur
   constructor(sim, W, o) {
     this.sim = sim; this.W = W; this.net = W.net; this.P = sim.car; this.o = o; this.t = rnd(LCYC); this.ag = []; this.route = null; this.ri = 0; this.st = { v0: 0 }; this.minV = 9; this.lookT = { g: -99, d: -99, mg: -99, md: -99 }; this.blT = { g: -99, d: -99 }; this.tm = {}; this.trip = 0; this.nodes = 0;
     const n = this.net, L = o.chemin ? o.chemin : o.route ? o.route.slice(1).map((b, i) => laneBetween(n, o.route[i], b, o.rural && o.rural.includes(i))) : null;
-    this.lane = L ? L[0] : o.dep || laneBetween(n, 'S1', 'F2'); this.but = o.but; this.route = o.loop ? this.loopL() : L; this.dest = L ? L[L.length - 1] : null; this.place(this.lane, Math.min(o.s0 ?? 14, this.lane.len / 2));
+    this.lane = L ? L[0] : o.dep || laneBetween(n, 'S1', 'F2'); this.but = o.but; this.route = o.loop ? this.loopL() : L; this.dest = L ? L[L.length - 1] : null; this.place(this.lane, o.sx != null ? clamp(o.sx, 2, Math.max(2, this.lane.len - 4)) : Math.min(o.s0 ?? 14, this.lane.len / 2));
     if (o.loop) { this.dest = null; } const nb = [0, 6, 11, 16][o.trafic ?? 1]; if (nb && W.meteo !== 'nuit') this.pas = W.osm ? new PassantsN(W, this) : new Passants(W, n); for (let i = 0; i < nb; i++) this.spawn(i);
     W.cross.forEach(c => { c.next = rnd(2, 8); c.p = null; });
   }
