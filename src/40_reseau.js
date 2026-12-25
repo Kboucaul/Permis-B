@@ -58,7 +58,7 @@ const laneBetween = (net, a, b, rural) => net.L.find(l => l.a === a && l.b === b
 function planRoute(net, from, toNode) { // plus court chemin en temps
   const D = new Map([[from.id, 0]]), prev = {}, Q = [from]; while (Q.length) { Q.sort((a, b) => D.get(a.id) - D.get(b.id)); const l = Q.shift(); if (l.b === toNode) { const r = [l]; while (prev[r[0].id]) r.unshift(prev[r[0].id]); return r; } for (const o of net.N[l.b].out) if (o.e !== l.e) { const d = D.get(l.id) + o.len / o.v + 1; if (d < (D.get(o.id) ?? 1e9)) { D.set(o.id, d); prev[o.id] = l; if (!Q.includes(o)) Q.push(o); } } } return [from];
 }
-function locate(net, x, z) { // position du joueur : intersection, ou route la plus proche + écart latéral (droite positif, sens a→b)
+function locate(net, x, z) { if (net.trouve) return net.trouve(x, z); // position du joueur : intersection, ou route la plus proche + écart latéral (droite positif, sens a→b)
   for (const k in net.N) { const n = net.N[k]; if (Math.hypot(x - n.x, z - n.z) < n.r) return { node: n }; }
   let b = null, bd = 1e9; for (const e of net.E) for (let i = 0; i < e.P.length - 1; i++) { const p = e.P[i], q = e.P[i + 1], dx = q[0] - p[0], dz = q[1] - p[1], t = clamp(((x - p[0]) * dx + (z - p[1]) * dz) / (dx * dx + dz * dz), 0, 1), X = p[0] + dx * t, Z = p[1] + dz * t, d = (x - X) * (x - X) + (z - Z) * (z - Z); if (d < bd) { bd = d; const l = Math.sqrt(dx * dx + dz * dz); b = { e, s: e.S[i] + t * l, lat: ((x - X) * -dz + (z - Z) * dx) / l, a: Math.atan2(dz, dx) }; } } b.d = Math.sqrt(bd); return b;
 }
@@ -66,9 +66,10 @@ function locate(net, x, z) { // position du joueur : intersection, ou route la p
 function nodeYield(n, a, b) {
   if (a === b || a.in === b.in || n.t === 'rond') return false; if (!connHit(a, b)) return false;
   const ra = n.rank[a.in.thB], rb = n.rank[b.in.thB]; if (n.t !== 'feu' && ra !== rb) return rb > ra;
+  if (n.osm) { const d = mod360((a.in.hB - b.in.hB) / RAD); if (d > 140 && d < 220) return a.turn === 'g' && b.turn !== 'g'; return n.t === 'droite' && d >= 40 && d <= 140; }
   const d = mod360(a.in.thB - b.in.thB); if (d === 180) return a.turn === 'g' && b.turn !== 'g'; return n.t === 'droite' && d === 90;
 }
 const hitCache = new Map();
-function connHit(a, b) { const k = a.in.id * 1e6 + a.out.id * 1e4 + b.in.id * 100 + b.out.id; if (hitCache.has(k)) return hitCache.get(k); let h = a.out === b.out; if (!h) for (const p of a.P) for (const q of b.P) if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 2.2) { h = true; break; } hitCache.set(k, h); return h; }
+function connHit(a, b) { if (a.node.osm) { const m = a.hm || (a.hm = new Map()); if (m.has(b)) return m.get(b); let h = a.out === b.out; if (!h) for (const p of a.P) { for (const q of b.P) if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 2.2) { h = true; break; } if (h) break; } m.set(b, h); return h; } const k = a.in.id * 1e6 + a.out.id * 1e4 + b.in.id * 100 + b.out.id; if (hitCache.has(k)) return hitCache.get(k); let h = a.out === b.out; if (!h) for (const p of a.P) for (const q of b.P) if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 2.2) { h = true; break; } hitCache.set(k, h); return h; }
 const LIGHT = { v: 13, o: 3, r: 1.6 }, LCYC = 2 * (LIGHT.v + LIGHT.o + LIGHT.r);
-function light(n, th, t) { const ph = (t + n.x * 0.05 + (th % 180 === 0 ? 0 : LCYC / 2)) % LCYC; return ph < LIGHT.v ? 'v' : ph < LIGHT.v + LIGHT.o ? 'o' : 'r'; }
+function light(n, th, t) { const ph = (t + n.x * 0.05 + ((n.grp ? n.grp[th] === 0 : th % 180 === 0) ? 0 : LCYC / 2)) % LCYC; return ph < LIGHT.v ? 'v' : ph < LIGHT.v + LIGHT.o ? 'o' : 'r'; }
