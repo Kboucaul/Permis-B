@@ -26,7 +26,13 @@ Moteur 3D : three.js r128 (licence MIT). Polices : Nunito et Patrick Hand (licen
 - **Adresses** : Base Adresse Nationale, géocodage de la Géoplateforme (IGN). L'adresse tapée n'est envoyée qu'à ce service public, puis reste dans le téléphone.
 - **Immeubles** : hauteurs, étages, matériaux et années, BD TOPO (IGN), licence ouverte.
 - **Sol** : photographies aériennes BD ORTHO (IGN), licence ouverte.
-- **Photos de rue** : Panoramax, avec un lien officiel vers Google Street View.
+- **Façades** : photos à 360° de Panoramax (Licence Ouverte ou CC BY-SA 4.0 selon l'auteur), projetées sur les murs pendant la conduite ; les auteurs sont crédités à l'écran. Un bouton ouvre aussi Google Street View à l'endroit exact.
+- **Rues** : largeurs de chaussée, BD TOPO (IGN).
+- **Commerces, arrêts, mobilier, bâtiments publics** : OpenStreetMap, licence ODbL.
 - **Matières** (bitume, pavés, ardoise, pierre, crépi, plaque d'égout) : ambientCG, CC0, via le style d'OSM2World.
 - **Reflets sur les carrosseries** : panoramas Poly Haven, CC0.
 - Les voitures, le bus et le camion sont modelés par l'application, sans marque réelle.
+
+## Manette
+
+PlayStation, Xbox et manettes compatibles, en Bluetooth ou en USB : conduite, vibrations et navigation dans les menus. Commandes dans Conduite, « Jouer à la manette ».
