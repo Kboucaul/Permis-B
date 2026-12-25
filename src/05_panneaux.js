@@ -1,0 +1,102 @@
+// ─── Panneaux : tous dessinés en SVG, utilisés dans le cours, les jeux et le simulateur 3D ───
+// Pictogrammes (repère 100 × 100, centre 50,50)
+const PIC = {
+  ped: '<circle cx="51" cy="27" r="6"/><path d="M47 35h8l4 14 7 5-3 4-8-5-3-8-2 12 8 18-6 2-9-17-7 15-6-2 9-24 1-9-5 4-2 9-5-1 3-12z"/>',
+  kids: '<g transform="translate(-9 6) scale(.9)"><circle cx="45" cy="30" r="6"/><path d="M41 38h9l4 12 7 3-2 4-9-3-2-5-1 9 6 16-6 2-7-15-7 14-5-2 8-22 1-7-5 3-2 7-5-1 3-10z"/></g><g transform="translate(20 20) scale(.74)"><circle cx="50" cy="28" r="6"/><path d="M46 36h9l4 12 7 3-2 4-9-3-2-5-1 9 6 16-6 2-7-15-7 14-5-2 8-22 1-7-5 3-2 7-5-1 3-10z"/></g>',
+  bike: '<g fill="none" stroke="currentColor" stroke-width="4"><circle cx="33" cy="59" r="12"/><circle cx="67" cy="59" r="12"/><path d="M33 59l10-20h18l6 20M43 39l8 20 10-20M51 59H33M39 35h8M61 39l-2-7h7"/></g>',
+  car: '<path d="M27 62v-9l5-3 5-11h26l5 11 5 3v9h-4v5h-7v-5H38v5h-7v-5zM39 49h22l-3-6H42z" fill-rule="evenodd"/>',
+  truck: '<path d="M24 37h32v24H24zM58 44h10l8 9v8H58z"/><circle cx="34" cy="63" r="5"/><circle cx="67" cy="63" r="5"/>',
+  moto: '<g fill="none" stroke="currentColor" stroke-width="4"><circle cx="34" cy="62" r="9"/><circle cx="67" cy="62" r="9"/><path d="M34 62l10-12h15l8 12M59 50l-4-9h-6"/></g><circle cx="48" cy="33" r="5"/><path d="M43 40l9 3 5 8-14 1z"/>',
+  bus: '<rect x="27" y="34" width="46" height="30" rx="4"/><path d="M31 39h9v9h-9zM45 39h9v9h-9zM59 39h9v9h-9z" fill="#fff"/><circle cx="37" cy="65" r="5"/><circle cx="63" cy="65" r="5"/>',
+  tractor: '<path d="M30 40h16v12h20v10H30z"/><circle cx="38" cy="62" r="10"/><circle cx="66" cy="65" r="6"/>',
+  train: '<path d="M26 60h48v6H26zM28 42h12v16H28zM42 48h26v10H42zM60 38h6v10h-6z"/><circle cx="36" cy="66" r="5"/><circle cx="50" cy="66" r="5"/><circle cx="64" cy="66" r="5"/>',
+  barriere: '<path d="M27 38h6v32h-6zM45 38h6v32h-6zM63 38h6v32h-6zM22 45h52v6H22zM22 57h52v6H22z"/>',
+  deer: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"><path d="M33 55l-9 17M40 56l-5 17M60 50l11 12M56 52l14 16M64 40l6-13"/><path d="M71 24l-3-9M69 18l-6-3M74 24l3-9M76 18l6-2" stroke-width="2.6"/></g><path d="M29 50c4-8 24-9 36-13l4 6c-3 8-10 11-18 12-9 2-17 5-21 3z"/><path d="M67 28l5-6 11 6-2 4-9 1z"/>',
+  slip: '<path d="M34 46v-7l4-7h22l4 7v7h-4v4h-6v-4H44v4h-6v-4z"/><path d="M40 54c-10 7 12 10 0 19M57 54c-10 7 12 10 0 19" fill="none" stroke="currentColor" stroke-width="4"/>',
+  works: '<circle cx="52" cy="31" r="6"/><path d="M46 38l12 3 6 12-4 2-6-8-4 10 6 16-6 1-7-14-7 13-6-2 9-22zM30 72l10-4 14 4z"/><path d="M62 46L36 62" stroke="currentColor" stroke-width="3"/>',
+  up: '<path d="M50 24l14 16h-9v34h-10V40h-9z"/>',
+  right: '<path d="M76 46L60 32v9H40a8 8 0 0 0-8 8v25h10V51h18v9z"/>',
+  left: '<path d="M24 46l16-14v9h20a8 8 0 0 1 8 8v25H58V51H40v9z"/>',
+  uturn: '<path d="M36 74V46a14 14 0 0 1 28 0v10h9L59 71 45 56h9V46a4 4 0 0 0-8 0v28z"/>',
+  fourche: '<path d="M22 66h56v5H22zM22 66l28-34v34z" />', bosse: '<path d="M24 66c10 0 10-16 26-16s16 16 26 16z"/>', deuxb: '<path d="M22 66c8 0 8-16 15-16s7 10 13 10 7-10 13-10 7 16 15 16z"/>'
+};
+const P_RED = '#d5202a', P_BLUE = '#1d5fb4', P_YEL = '#ffc91f', P_BLK = '#16181d';
+const shp = {
+  tri: (p, up = true) => `<path d="${up ? 'M50 6L97 88H3z' : 'M50 94L3 12h94z'}" fill="${P_RED}" stroke="${P_RED}" stroke-width="6" stroke-linejoin="round"/><path d="${up ? 'M50 21L85 81H15z' : 'M50 79L15 19h70z'}" fill="#fff"/><g fill="${P_BLK}" color="${P_BLK}" transform="translate(12 19) scale(.76)">${p || ''}</g>`,
+  no: (p, bar) => `<circle cx="50" cy="50" r="47" fill="${P_RED}"/><circle cx="50" cy="50" r="36" fill="#fff"/><g fill="${P_BLK}" color="${P_BLK}" transform="translate(4 4) scale(.92)">${p || ''}</g>${bar ? `<path d="M25 25l50 50" stroke="${P_RED}" stroke-width="9"/>` : ''}`,
+  obl: p => `<circle cx="50" cy="50" r="47" fill="#fff"/><circle cx="50" cy="50" r="44" fill="${P_BLUE}"/><g fill="#fff" color="#fff">${p}</g>`,
+  ind: (p, c = P_BLUE) => `<rect x="3" y="3" width="94" height="94" rx="9" fill="#fff"/><rect x="6" y="6" width="88" height="88" rx="7" fill="${c}"/><g fill="#fff" color="#fff">${p}</g>`,
+  end: p => `<circle cx="50" cy="50" r="47" fill="${P_BLK}"/><circle cx="50" cy="50" r="44" fill="#fff"/><g fill="#8a8f99" color="#8a8f99" transform="translate(6 6) scale(.88)">${p || ''}</g><path d="M22 78L78 22M17 72L72 17M28 83L83 28" stroke="${P_BLK}" stroke-width="3"/>`
+};
+const T_ = (t, y = 63, s = 38, f = 'currentColor') => `<text x="50" y="${y}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${s}" fill="${f}">${t}</text>`;
+const sBlack = `stroke="currentColor" stroke-width="8" fill="none"`;
+// id : n nom · f famille · s dessin · x explication
+const PAN = {
+  A1b: { f: 'danger', n: 'Virage à gauche', s: shp.tri(`<path d="M58 78V60c0-14-18-12-18-34" ${sBlack}/><path d="M29 34l11-16 11 16z"/>`), x: 'Annonce un virage à gauche : ralentis avant, regarde loin vers la sortie.' },
+  A1a: { f: 'danger', n: 'Virage à droite', s: shp.tri(`<path d="M42 78V60c0-14 18-12 18-34" ${sBlack}/><path d="M49 34l11-16 11 16z"/>`), x: 'Annonce un virage à droite : freine en ligne droite, avant de tourner.' },
+  A2a: { f: 'danger', n: 'Cassis ou dos-d\'âne', s: shp.tri(PIC.deuxb), x: 'Déformation de la route : ralentis pour garder l\'adhérence.' },
+  A2b: { f: 'danger', n: 'Ralentisseur', s: shp.tri(PIC.bosse), x: 'Ralentisseur de type dos-d\'âne : la zone est limitée à 30 km/h.' },
+  A3: { f: 'danger', n: 'Chaussée rétrécie', s: shp.tri('<path d="M34 78V56l6-10V24M66 78V56l-6-10V24" stroke="currentColor" stroke-width="8" fill="none"/>'), x: 'La route se resserre : ralentis et tiens-toi prêt à céder si c\'est trop étroit.' },
+  A4: { f: 'danger', n: 'Chaussée glissante', s: shp.tri(PIC.slip), x: 'Risque de glisse : ralentis, augmente la distance, évite les gestes brusques.' },
+  A7: { f: 'danger', n: 'Passage à niveau avec barrières', s: shp.tri(PIC.barriere), x: 'Passage à niveau équipé de barrières : ralentis, prépare-toi à t\'arrêter.' },
+  A8: { f: 'danger', n: 'Passage à niveau sans barrière', s: shp.tri(PIC.train), x: 'Aucune barrière ne te protège : ralentis fortement, regarde et écoute.' },
+  A13a: { f: 'danger', n: 'Endroit fréquenté par des enfants', s: shp.tri(PIC.kids), x: 'École, parc : un enfant peut surgir. Ralentis, pied devant le frein.' },
+  A13b: { f: 'danger', n: 'Annonce d\'un passage piéton', s: shp.tri(PIC.ped + '<path d="M18 78h12v5H18zM38 78h12v5H38zM58 78h12v5H58z"/>'), x: 'Un passage piéton arrive : cherche les piétons sur les trottoirs.' },
+  A14: { f: 'danger', n: 'Autre danger', s: shp.tri('<path d="M43 24h14l-3 32h-8zM45 64h10v10H45z"/>'), x: 'Danger particulier, souvent précisé par un panonceau.' },
+  A15b: { f: 'danger', n: 'Passage d\'animaux sauvages', s: shp.tri(PIC.deer), x: 'Surtout à l\'aube et au crépuscule : ralentis. Un animal en cache souvent un autre.' },
+  A16: { f: 'danger', n: 'Descente dangereuse', s: shp.tri(`<path d="M20 44v32h62z"/>${T_('10%', 40, 24)}`), x: 'Utilise le frein moteur : passe un rapport inférieur avant la descente.' },
+  A17: { f: 'danger', n: 'Annonce de feux tricolores', s: shp.tri(`<circle cx="50" cy="32" r="8" fill="${P_RED}"/><circle cx="50" cy="52" r="8" fill="#ff9d1c"/><circle cx="50" cy="72" r="8" fill="#1fa34a"/>`), x: 'Des feux arrivent : prépare-toi à t\'arrêter.' },
+  A18: { f: 'danger', n: 'Circulation dans les deux sens', s: shp.tri('<path d="M62 24l11 14h-7v36h-8V38h-7zM38 78L27 64h7V28h8v36h7z"/>'), x: 'La chaussée à sens unique devient à double sens : serre à droite.' },
+  A21: { f: 'danger', n: 'Débouché de cyclistes', s: shp.tri(PIC.bike), x: 'Des cyclistes peuvent arriver de la droite ou de la gauche.' },
+  AK5: { f: 'danger', n: 'Travaux', s: shp.tri(PIC.works).replace(/#fff/g, P_YEL), x: 'Fond jaune = signalisation temporaire. Ralentis, des ouvriers peuvent être sur la route.' },
+  AB1: { f: 'prio', n: 'Priorité à droite', s: shp.tri(`<path d="M28 28l44 44M72 28L28 72" ${sBlack}/>`), x: 'À la prochaine intersection, tu dois céder le passage aux véhicules venant de ta droite.' },
+  AB2: { f: 'prio', n: 'Tu as la priorité à la prochaine intersection', s: shp.tri('<path d="M50 18l12 16h-7v44H45V34h-7zM24 52h52v6H24z"/>'), x: 'Priorité ponctuelle : valable uniquement pour la prochaine intersection.' },
+  AB3a: { f: 'prio', n: 'Cédez le passage', s: shp.tri('', false), x: 'Cède aux véhicules des deux côtés. L\'arrêt n\'est pas obligatoire si la voie est libre.' },
+  AB4: { f: 'prio', n: 'Stop', s: `<path d="M31 3h38l28 28v38L69 97H31L3 69V31z" fill="${P_RED}" stroke="#fff" stroke-width="4"/>${T_('STOP', 61, 31, '#fff')}`, x: 'Arrêt complet obligatoire, roues immobiles à la ligne, puis cède des deux côtés.' },
+  AB6: { f: 'prio', n: 'Route à caractère prioritaire', s: `<path d="M50 3l47 47-47 47L3 50z" fill="#fff" stroke="${P_BLK}" stroke-width="2"/><path d="M50 19l31 31-31 31-31-31z" fill="${P_YEL}"/>`, x: 'Tu as la priorité à toutes les intersections, jusqu\'au panneau de fin.' },
+  AB7: { f: 'prio', n: 'Fin de route prioritaire', s: `<path d="M50 3l47 47-47 47L3 50z" fill="#fff" stroke="${P_BLK}" stroke-width="2"/><path d="M50 19l31 31-31 31-31-31z" fill="${P_YEL}"/><path d="M28 72L72 28" stroke="${P_BLK}" stroke-width="7"/>`, x: 'Fin de la priorité : regarde la signalisation de la prochaine intersection.' },
+  AB25: { f: 'prio', n: 'Carrefour à sens giratoire', s: shp.tri('<path d="M44.8 34.7A20 20 0 0 0 30.0 53.0" fill="none" stroke="currentColor" stroke-width="7"/><path d="M39.0 53.4L21.0 52.5L32.3 65.3z"/><path d="M69.3 59.2A20 20 0 0 0 60.9 37.2" fill="none" stroke="currentColor" stroke-width="7"/><path d="M56.0 44.8L65.8 29.7L49.1 33.0z"/><path d="M35.9 68.1A20 20 0 0 0 59.1 71.8" fill="none" stroke="currentColor" stroke-width="7"/><path d="M55.0 63.8L63.2 79.8L68.6 63.7z"/>'), x: 'Un giratoire arrive : cède le passage aux véhicules déjà sur l\'anneau.' },
+  B15: { f: 'prio', n: 'Cédez au sens inverse', s: shp.no(`<path d="M61 74V44h-9l13-19 13 19h-9v30z" fill="${P_RED}"/><path d="M31 26v30h-9l13 19 13-19h-9V26z"/>`), x: 'Passage étroit : laisse passer ceux qui viennent en face.' },
+  C18: { f: 'prio', n: 'Priorité sur le sens inverse', s: shp.ind(`<path d="M58 84V44H47l18-26 18 26H72v40z"/><path d="M28 28v28h-8l13 19 13-19h-8V28z" fill="${P_RED}" stroke="#fff" stroke-width="2"/>`), x: 'Passage étroit : ceux d\'en face doivent te laisser passer.' },
+  B0: { f: 'inter', n: 'Circulation interdite', s: shp.no(''), x: 'Interdit à tout véhicule dans les deux sens.' },
+  B1: { f: 'inter', n: 'Sens interdit', s: `<circle cx="50" cy="50" r="47" fill="${P_RED}"/><path d="M18 41h64v18H18z" fill="#fff"/>`, x: 'Tu ne peux pas entrer ici. Attention, des véhicules peuvent arriver en face.' },
+  B2a: { f: 'inter', n: 'Interdiction de tourner à gauche', s: shp.no(PIC.left, 1), x: 'Interdit de tourner à gauche à la prochaine intersection.' },
+  B2b: { f: 'inter', n: 'Interdiction de tourner à droite', s: shp.no(PIC.right, 1), x: 'Interdit de tourner à droite à la prochaine intersection.' },
+  B2c: { f: 'inter', n: 'Demi-tour interdit', s: shp.no(PIC.uturn, 1), x: 'Interdit de faire demi-tour jusqu\'à la prochaine intersection incluse.' },
+  B3: { f: 'inter', n: 'Interdiction de dépasser', s: shp.no(`<g transform="translate(-17 5) scale(.86)" fill="${P_RED}">${PIC.car}</g><g transform="translate(24 5) scale(.86)">${PIC.car}</g>`), x: 'Interdit de dépasser les véhicules à moteur, sauf les deux-roues sans side-car.' },
+  B6a1: { f: 'inter', n: 'Stationnement interdit', s: `<circle cx="50" cy="50" r="47" fill="${P_RED}"/><circle cx="50" cy="50" r="36" fill="${P_BLUE}"/><path d="M24 24l52 52" stroke="${P_RED}" stroke-width="11"/>`, x: 'Une barre : le stationnement est interdit de ce côté, l\'arrêt reste possible.' },
+  B6d: { f: 'inter', n: 'Arrêt et stationnement interdits', s: `<circle cx="50" cy="50" r="47" fill="${P_RED}"/><circle cx="50" cy="50" r="36" fill="${P_BLUE}"/><path d="M24 24l52 52M76 24L24 76" stroke="${P_RED}" stroke-width="11"/>`, x: 'Deux barres : ni arrêt ni stationnement de ce côté.' },
+  B8: { f: 'inter', n: 'Interdit aux poids lourds', s: shp.no(PIC.truck), x: 'Accès interdit aux véhicules de transport de marchandises.' },
+  B9a: { f: 'inter', n: 'Interdit aux piétons', s: shp.no(PIC.ped), x: 'Les piétons n\'ont pas le droit d\'emprunter cette voie.' },
+  B9b: { f: 'inter', n: 'Interdit aux cycles', s: shp.no(PIC.bike), x: 'Les cyclistes n\'ont pas le droit d\'emprunter cette voie.' },
+  B12: { f: 'inter', n: 'Hauteur limitée', s: shp.no(`${T_('3,5 m', 59, 25)}<path d="M50 20l-8 12h16zM50 80l-8-12h16z"/>`), x: 'Interdit aux véhicules plus hauts que 3,5 m, chargement compris.' },
+  B13: { f: 'inter', n: 'Masse limitée', s: shp.no(T_('5,5 t', 60, 27)), x: 'Interdit aux véhicules de plus de 5,5 tonnes.' },
+  B17: { f: 'inter', n: 'Distance minimale', s: shp.no(`<g transform="translate(7 31) scale(.44)">${PIC.car}</g><g transform="translate(49 31) scale(.44)">${PIC.car}</g>${T_('70 m', 46, 22)}`), x: 'Interdit de circuler à moins de la distance indiquée derrière un autre véhicule.' },
+  B31: { f: 'fin', n: 'Fin de toutes les interdictions', s: shp.end(''), x: 'Fin des interdictions signalées avant, pour les véhicules en mouvement. On revient à la limite normale.' },
+  B34: { f: 'fin', n: 'Fin d\'interdiction de dépasser', s: shp.end(`<g transform="translate(-17 5) scale(.86)">${PIC.car}</g><g transform="translate(24 5) scale(.86)">${PIC.car}</g>`), x: 'Le dépassement redevient possible si la visibilité et le marquage le permettent.' },
+  B33: { f: 'fin', n: 'Fin de limitation à 50', s: shp.end(T_('50', 64, 42)), x: 'La limitation à 50 se termine : applique la limite normale de la route.' },
+  B21: { f: 'obl', n: 'Obligation de tourner à droite', s: shp.obl(PIC.right), x: 'Rond bleu = obligation. Seule direction permise : à droite.' },
+  B21b: { f: 'obl', n: 'Obligation d\'aller tout droit', s: shp.obl(PIC.up), x: 'Seule direction permise à la prochaine intersection : tout droit.' },
+  B22a: { f: 'obl', n: 'Piste cyclable obligatoire', s: shp.obl(PIC.bike), x: 'Piste réservée et obligatoire pour les cyclistes. Interdite aux voitures.' },
+  B25: { f: 'obl', n: 'Vitesse minimale obligatoire', s: shp.obl(T_('30', 64, 42)), x: 'Fond bleu : tu dois rouler à 30 km/h au moins.' },
+  B26: { f: 'obl', n: 'Chaînes à neige obligatoires', s: shp.obl('<g fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="25"/><circle cx="50" cy="50" r="13"/></g><g stroke="currentColor" stroke-width="5"><path d="M50 18v20M50 62v20M18 50h20M62 50h20M27 27l14 14M59 59l14 14M73 27L59 41M41 59L27 73"/></g>'), x: 'Chaînes ou dispositif équivalent sur au moins deux roues motrices.' },
+  B27a: { f: 'obl', n: 'Voie réservée aux bus', s: shp.obl(PIC.bus), x: 'Voie réservée aux transports en commun réguliers.' },
+  B30: { f: 'zone', n: 'Entrée de zone 30', s: `<rect x="8" y="2" width="84" height="96" rx="6" fill="#fff" stroke="${P_BLK}" stroke-width="2"/><circle cx="50" cy="38" r="30" fill="${P_RED}"/><circle cx="50" cy="38" r="22.5" fill="#fff"/>${T_('30', 48, 28, P_BLK)}${T_('ZONE', 90, 19, P_BLK)}`, x: '30 km/h dans toute la zone. Les cyclistes peuvent souvent y rouler dans les deux sens.' },
+  B51: { f: 'zone', n: 'Fin de zone 30', s: `<rect x="8" y="2" width="84" height="96" rx="6" fill="#fff" stroke="${P_BLK}" stroke-width="2"/><circle cx="50" cy="38" r="28" fill="none" stroke="#9aa0ab" stroke-width="6"/>${T_('30', 48, 28, '#9aa0ab')}${T_('ZONE', 90, 19, '#9aa0ab')}<path d="M14 92L86 8" stroke="${P_BLK}" stroke-width="5"/>`, x: 'En ville, la limite redevient 50 km/h.' },
+  B52: { f: 'zone', n: 'Zone de rencontre', s: shp.ind(`<g transform="translate(-12 -8) scale(.8)">${PIC.ped}</g><g transform="translate(30 32) scale(.68)">${PIC.car}</g><g transform="translate(48 2) scale(.5)">${PIC.kids}</g>${T_('20', 88, 24, '#fff').replace('x="50"', 'x="24"')}`), x: '20 km/h maximum. Le piéton est prioritaire et peut marcher sur la chaussée.' },
+  B54: { f: 'zone', n: 'Aire piétonne', s: shp.ind(PIC.ped), x: 'Réservée aux piétons. Les rares véhicules autorisés roulent au pas.' },
+  C1a: { f: 'indic', n: 'Parking', s: shp.ind(T_('P', 76, 74)), x: 'Lieu aménagé pour le stationnement.' },
+  C12: { f: 'indic', n: 'Circulation à sens unique', s: shp.ind('<path d="M50 14l24 28H60v44H40V42H26z"/>'), x: 'Tous les véhicules vont dans le même sens. Tu peux tourner à gauche en te plaçant à gauche.' },
+  C13a: { f: 'indic', n: 'Impasse', s: shp.ind(`<path d="M43 40h14v46H43z"/><path d="M26 22h48v16H26z" fill="${P_RED}" stroke="#fff" stroke-width="3"/>`), x: 'Voie sans issue pour les véhicules.' },
+  C20a: { f: 'indic', n: 'Passage pour piétons', s: shp.ind(`<path d="M50 12l36 66H14z" fill="#fff"/><g color="${P_BLK}" fill="${P_BLK}" transform="translate(13 24) scale(.7)">${PIC.ped}</g>`), x: 'Le passage piéton est ici. Cède le passage à tout piéton engagé ou qui veut traverser.' },
+  C27: { f: 'indic', n: 'Surélévation de chaussée', s: shp.ind(`<path d="M50 12l36 66H14z" fill="#fff"/><g color="${P_BLK}" fill="${P_BLK}" transform="translate(13 18) scale(.74)">${PIC.bosse}</g>`), x: 'Plateau ou ralentisseur à cet endroit : passe à 30 km/h maximum.' },
+  C107: { f: 'indic', n: 'Route à accès réglementé', s: shp.ind(PIC.car.replace('M27', 'M27')), x: 'Voie express, souvent 110 km/h : interdite aux piétons, vélos et cyclomoteurs.' },
+  C207: { f: 'indic', n: 'Début d\'autoroute', s: shp.ind('<path d="M34 86L44 18h4v68zM66 86L56 18h-4v68z"/><path d="M20 36h60v9H20z"/>'), x: '130 km/h par temps sec, 110 par pluie ou en permis probatoire.' },
+  C208: { f: 'indic', n: 'Fin d\'autoroute', s: shp.ind(`<path d="M34 86L44 18h4v68zM66 86L56 18h-4v68z"/><path d="M20 36h60v9H20z"/><path d="M12 88L88 12" stroke="${P_RED}" stroke-width="8"/>`), x: 'Fin des règles de l\'autoroute : adapte ta vitesse.' },
+  EB10: { f: 'zone', n: 'Entrée d\'agglomération', s: `<rect x="1" y="24" width="98" height="52" rx="5" fill="${P_RED}"/><rect x="6" y="29" width="88" height="42" rx="2" fill="#fff"/>${T_('VALBOURG', 56, 15.5, P_BLK)}`, x: 'Limite de 50 km/h dès le panneau, même sans panneau 50.' },
+  EB20: { f: 'zone', n: 'Sortie d\'agglomération', s: `<rect x="1" y="24" width="98" height="52" rx="5" fill="${P_BLK}"/><rect x="3" y="26" width="94" height="48" rx="4" fill="#fff"/>${T_('VALBOURG', 56, 15.5, P_BLK)}<path d="M4 74L96 26" stroke="${P_RED}" stroke-width="6"/>`, x: 'Fin des 50 km/h : tu passes à 80 km/h sur route à double sens sans séparateur.' }
+};
+for (const v of [30, 50, 70, 80, 90, 110, 130]) PAN['V' + v] = { f: 'inter', n: `Vitesse limitée à ${v}`, s: shp.no(T_(v, v > 99 ? 61 : 64, v > 99 ? 31 : 42)), x: `Interdit de dépasser ${v} km/h.` };
+const FAM = { danger: ['Danger', 'Triangle rouge, pointe en haut : ça annonce un danger. À 50 m en ville, à 150 m hors agglomération.'], prio: ['Priorités', 'Qui passe en premier à l\'intersection ou au passage étroit.'], inter: ['Interdictions', 'Rond rouge : interdit.'], fin: ['Fins d\'interdiction', 'Rond barré de noir : l\'interdiction s\'arrête.'], obl: ['Obligations', 'Rond bleu : obligatoire.'], zone: ['Zones et agglomération', 'La règle vaut dans toute la zone, jusqu\'au panneau de fin.'], indic: ['Indications', 'Carré ou rectangle bleu : une information utile.'] };
+const panneau = id => `<svg class="pann" viewBox="0 0 100 100" role="img" aria-label="${esc(PAN[id]?.n || '')}">${PAN[id]?.s || ''}</svg>`;
+const panSrc = id => `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 100 100">${PAN[id].s}</svg>`;
