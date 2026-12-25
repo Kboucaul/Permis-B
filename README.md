@@ -1,6 +1,6 @@
 # Cahier de l'apprentissage · Permis B
 
-Le code de la route et la conduite : 21 cours, exercices corrigés, 6 ateliers pratiques, simulateur de conduite 3D, examens blancs et programme contre la peur de conduire.
+Le code de la route et la conduite : 21 cours, exercices corrigés, 6 ateliers pratiques, simulateur de conduite 3D, balade libre (4 voitures, lumière du jour, radio, imprévus), examens blancs et programme contre la peur de conduire.
 
 Le site est publié par GitHub Pages à chaque envoi sur `main`.
 

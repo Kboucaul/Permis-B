@@ -6,8 +6,15 @@ const NET_E = [
   ['S1', 'F2', 50, 'rue Pasteur'], ['F2', 'C1', 50, 'rue du Pont'], ['S1', 'D1', 30, 'rue de l\'Église'], ['F2', 'D2', 50, 'rue Victor-Hugo'], ['C1', 'G2', 50, 'avenue des Écoles', { cw: [0.5], ecole: 1 }],
   ['D1', 'D2', 30, 'rue du Moulin', { pk: 1, cw: [0.6] }], ['D2', 'G2', 50, 'rue du Stade'], ['D1', 'D4', 30, 'rue du Lavoir', { via: [[0, 440]], R: 26 }], ['D2', 'D4', 30, 'rue Étroite', { one: 1 }],
   ['G2', 'D4', 30, 'rue du Parc', { via: [[340, 440]], R: 26 }],
-  ['G1', 'G2', 80, 'route de campagne', { via: [[-130, 0], [-190, -90], [-120, -210], [70, -250], [270, -215], [450, -150], [520, 10], [500, 300]], R: 75, rural: 1 }]
+  ['G1', 'G2', 80, 'route de campagne', { via: [[-130, 0], [-190, -90], [-120, -210], [70, -250], [270, -215], [450, -150], [520, 10], [500, 300]], R: 75, rural: 1 }],
+  ['S1', 'D4', 80, 'route du lac', { via: [[-110, 150], [-250, 185], [-330, 300], [-325, 440], [-240, 540], [-90, 600], [80, 590], [170, 540]], R: 80, rural: 1 }]
 ];
+// Relief : la ville est plate, la campagne ondule. Une seule formule sert au dessin et à la physique.
+const LAC = { x: -165, z: 372, r: 104 }, sm01 = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+function relief(x, z) {
+  const d = Math.hypot(Math.max(-28 - x, 0, x - 372), Math.max(-28 - z, 0, z - 470)), m = sm01((d - 22) / 100); if (!m) return 0;
+  const h = 5.2 * Math.sin(x * 0.0165 + 1) * Math.cos(z * 0.0145) + 3.2 * Math.sin((x + z) * 0.0105 + 2) + 2.2, l = 1 - sm01((Math.hypot(x - LAC.x, z - LAC.z) - LAC.r + 10) / 60); return lerp(h * m, -2.6, l * m);
+}
 const LW = 3.5; // largeur d'une voie
 function fillet(P, R) { // arrondit les coins d'une ligne brisée
   const o = [P[0]]; for (let i = 1; i < P.length - 1; i++) { const a = P[i - 1], b = P[i], c = P[i + 1], l1 = Math.hypot(a[0] - b[0], a[1] - b[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), d = Math.min(R, l1 * 0.48, l2 * 0.48), p = [b[0] + (a[0] - b[0]) / l1 * d, b[1] + (a[1] - b[1]) / l1 * d], q = [b[0] + (c[0] - b[0]) / l2 * d, b[1] + (c[1] - b[1]) / l2 * d]; for (let k = 0; k <= 12; k++) { const t = k / 12, u = 1 - t; o.push([u * u * p[0] + 2 * u * t * b[0] + t * t * q[0], u * u * p[1] + 2 * u * t * b[1] + t * t * q[1]]); } } o.push(P[P.length - 1]); return o;
@@ -35,8 +42,8 @@ function buildNet() {
   const C = {}; // raccordements dans les intersections
   for (const k in N) { const n = N[k]; n.arms.sort((a, b) => a.th - b.th); n.conns = []; for (const i of n.in) for (const o of n.out) { if (i.e === o.e) continue; const P = n.t === 'rond' ? ringPts(n, i.thB, o.thA) : turnPts(n.x, n.z, i.thB, o.thA, n.r, LW / 2); const turn = mod360(o.thA - i.thB); const c = piece(P, { node: n, in: i, out: o, turn: turn === 180 ? 't' : turn === 270 ? 'd' : 'g', conn: 1, v: n.t === 'rond' ? 22 : turn === 180 ? 45 : turn === 270 ? 17 : 21 }); C[i.id + '>' + o.id] = c; n.conns.push(c); } }
   // rang de priorité par bras
-  const minor = { S1: 0, C1: 180 };
-  for (const k in N) { const n = N[k]; n.rank = {}; n.arms.forEach(a => n.rank[a.th] = minor[k] === a.th ? 0 : 1); }
+  const minor = { S1: [0, 180], C1: [180] };
+  for (const k in N) { const n = N[k]; n.rank = {}; n.arms.forEach(a => n.rank[a.th] = (minor[k] || []).includes(a.th) ? 0 : 1); }
   const lim = L.map(l => l.v);
   return { N, E, L, C, lim };
 }
