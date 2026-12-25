@@ -114,3 +114,9 @@ textarea,input[type=search],input[type=text]{width:100%;min-height:48px;padding:
 .pc[aria-pressed=true]{background:#7fc4e8;color:#1d2b4f}.pc[aria-pressed=true] small{color:#1d2b4f}
 @media(max-height:520px){.sim .fcol{flex-direction:row;top:60px;right:auto;left:8px}}
 .sim .key{white-space:nowrap}
+.sim .carte{position:absolute;left:8px;top:62px;border-radius:50%;border:3px solid #1d2b4f;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+.sim .carte.big{border-radius:18px;left:12px;z-index:3}
+.sim.pic .carte{display:none}
+@media(max-height:520px){.sim .carte:not(.big){left:auto;right:8px}}
+html,body,button,a,.btn,.opt,.chip,.dlg,.sim *{touch-action:manipulation}
+.sim,.sim canvas,.sim .wheel,.sim .wheel *,.sim .ped,.sim .ped *,.sim .key,.sim .hb{touch-action:none}.sim .ask,.sim .ask *{touch-action:pan-y}

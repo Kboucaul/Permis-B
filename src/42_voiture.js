@@ -8,18 +8,22 @@ const AUTOS = {
   van: { n: 'Van aménagé', d: 'Haut perché, lourd, on prend son temps', col: '#5b9a8b', m: 1950, p: 92000, f: 6800, g: 0.9, eye: 1.72, snd: 'diesel', tq: 1.6, sc: [1, 1, 1] },
   elec: { n: 'Électrique', d: 'Silencieuse, elle freine quand tu lèves le pied', col: '#e9e9ec', m: 1520, p: 140000, f: 7600, g: 1.02, eye: 1.26, snd: 'elec', tq: 1, sc: [1, 1.03, 1] }
 };
+// Volant : plus on va vite, moins il agit (comme une vraie direction), et les roues suivent la main sans à-coup
+const VOLANT = { doux: { e: 1.9, a: 5.4, r: 5 }, normal: { e: 1.6, a: 6.4, r: 7 }, vif: { e: 1.3, a: 7.8, r: 11 } };
 class Car {
+  steerMax(v = this.v) { const q = VOLANT[S.set.volant] || VOLANT.doux; return Math.min(33 * RAD, Math.atan(2.55 * q.a / Math.max(0.5, v * v))); }
+  steerWant() { const q = VOLANT[S.set.volant] || VOLANT.doux, w = clamp(this.wheel / 180, -1, 1); return Math.sign(w) * Math.pow(Math.abs(w), q.e) * this.steerMax(); }
   constructor(auto = true, k = 'citadine') { const A = this.A = AUTOS[k] || AUTOS.citadine; this.m = A.m; this.pitch = this.pv = this.lean = this.lv = 0; this.auto = auto || k === 'elec'; this.x = this.z = this.a = this.v = 0; this.thr = this.brk = this.clu = 0; this.hb = false; this.wheel = 0; this.gear = auto ? 1 : 0; this.sel = 'D'; this.rpm = 850; this.on = true; this.stalls = 0; this.slope = 0; this.grip = 1; this.steerAdd = 0; this.acc = 0; this.roll = 0; }
   get kmh() { return Math.abs(this.v) * 3.6; }
-  delta() { const w = clamp(this.wheel / 180, -1, 1); return Math.sign(w) * Math.pow(Math.abs(w), 1.4) * 33 * RAD + this.steerAdd; }
+  delta() { return (this.st || 0) + this.steerAdd; }
   start() { this.on = true; this.rpm = 850; }
   step(dt) {
-    const n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n, v0 = this.v;
+    const n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n, v0 = this.v; { const q = VOLANT[S.set.volant] || VOLANT.doux, d = this.steerWant() - (this.st || 0); this.st = (this.st || 0) + clamp(d * Math.min(1, q.r * dt), -1.1 * dt, 1.1 * dt); }
     for (let i = 0; i < n; i++) { this.auto ? this.dAuto(h) : this.dMan(h); }
     const d = clamp(this.delta(), -0.6, 0.6); let yaw = this.v * Math.tan(d) / 2.55; const lat = Math.abs(yaw * this.v), mx = 8.3 * this.grip * this.A.g; if (lat > mx) yaw *= mx / lat; this.slide = lat > mx * 1.02;
     this.a += yaw * dt; this.x += Math.cos(this.a) * this.v * dt; this.z += Math.sin(this.a) * this.v * dt; this.acc = lerp(this.acc, (this.v - v0) / Math.max(dt, 1e-4), Math.min(1, dt * 6)); this.roll = lerp(this.roll, yaw * this.v, Math.min(1, dt * 5)); this.yaw = yaw;
     // suspension : la caisse plonge au freinage, se cabre à l'accélération, penche en virage, puis revient
-    const a = clamp((this.v - v0) / Math.max(dt, 1e-4), -9, 6); this.pv += (-(this.pitch - a * 0.0062) * 95 - this.pv * 8.5) * dt; this.pitch += this.pv * dt; this.lv += (-(this.lean - yaw * this.v * 0.0085 / this.A.g) * 80 - this.lv * 8) * dt; this.lean += this.lv * dt;
+    const a = clamp((this.v - v0) / Math.max(dt, 1e-4), -8, 4); this.pv += (-(this.pitch - a * 0.0062) * 95 - this.pv * 8.5) * dt; this.pitch += this.pv * dt; this.lv += (-(this.lean - yaw * this.v * 0.0062 / this.A.g) * 80 - this.lv * 8) * dt; this.lean += this.lv * dt;
   }
   move(F, h) { // forces résistantes : elles arrêtent la voiture mais ne la font jamais repartir
     const MASS = this.m; F -= MASS * 9.81 * Math.sin(this.slope); const res = MASS * 9.1 * this.grip * this.brk + (this.hb ? MASS * 4.5 : 0) + 130, drag = 0.42 * this.v * Math.abs(this.v); F -= drag;

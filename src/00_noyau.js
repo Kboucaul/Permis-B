@@ -49,7 +49,7 @@ function toast(t) { $('.toast')?.remove(); const d = document.createElement('div
 
 // — État unique de l'élève : chaque clé a une valeur par défaut —
 const KEY = 'cahier-permis-v1';
-const S0 = () => ({ t: 0, xp: 0, days: {}, ex: {}, mis: {}, lab: {}, code: [], prat: [], peur: [], pan: {}, cards: {}, tab: 'cours', resume: null, set: { boite: 'auto', aide: 1, trafic: 1, meteo: 'jour', voix: false, son: true, vue: 0, radio: 1, ombres: true, tilt: false, bal: { auto: 'citadine', par: 'libre', meteo: 'soir', trafic: 1, imp: 1, co: 'calme' } } });
+const S0 = () => ({ t: 0, xp: 0, days: {}, ex: {}, mis: {}, lab: {}, code: [], prat: [], peur: [], pan: {}, cards: {}, tab: 'cours', resume: null, set: { boite: 'auto', aide: 1, trafic: 1, meteo: 'jour', voix: false, son: true, vue: 0, radio: 1, volant: 'doux', prise: 'tourne', ombres: true, tilt: false, bal: { auto: 'citadine', par: 'libre', meteo: 'soir', trafic: 1, imp: 1, co: 'calme' } } });
 let S = S0();
 const norm = o => { const d = S0(); o = o && typeof o === 'object' ? o : {}; const r = { ...d, ...o, set: { ...d.set, ...(o.set || {}) } }; r.set.bal = { ...d.set.bal, ...(r.set.bal || {}) }; for (const k of ['days', 'ex', 'mis', 'lab', 'pan', 'cards']) if (!r[k] || typeof r[k] !== 'object') r[k] = {}; for (const k of ['code', 'prat', 'peur']) if (!Array.isArray(r[k])) r[k] = []; return r; };
 try { S = norm(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch { /* stockage indisponible : on garde l'état en mémoire */ }
