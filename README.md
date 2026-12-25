@@ -20,3 +20,13 @@ La progression est gardée sur l'appareil. « Ma sauvegarde » donne un code pou
 
 Le Code de la route et l'enseignant de la conduite font foi.
 Moteur 3D : three.js r128 (licence MIT). Polices : Nunito et Patrick Hand (licence OFL).
+
+## Sources du réalisme
+
+- **Adresses** : Base Adresse Nationale, géocodage de la Géoplateforme (IGN). L'adresse tapée n'est envoyée qu'à ce service public, puis reste dans le téléphone.
+- **Immeubles** : hauteurs, étages, matériaux et années, BD TOPO (IGN), licence ouverte.
+- **Sol** : photographies aériennes BD ORTHO (IGN), licence ouverte.
+- **Photos de rue** : Panoramax, avec un lien officiel vers Google Street View.
+- **Matières** (bitume, pavés, ardoise, pierre, crépi, plaque d'égout) : ambientCG, CC0, via le style d'OSM2World.
+- **Reflets sur les carrosseries** : panoramas Poly Haven, CC0.
+- Les voitures, le bus et le camion sont modelés par l'application, sans marque réelle.
