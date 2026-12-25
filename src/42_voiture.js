@@ -9,16 +9,16 @@ const AUTOS = {
   elec: { n: 'Électrique', d: 'Silencieuse, elle freine quand tu lèves le pied', col: '#e9e9ec', m: 1520, p: 140000, f: 7600, g: 1.02, eye: 1.26, snd: 'elec', tq: 1, sc: [1, 1.03, 1] }
 };
 // Volant : plus on va vite, moins il agit (comme une vraie direction), et les roues suivent la main sans à-coup
-const VOLANT = { doux: { e: 1.9, a: 5.4, r: 5 }, normal: { e: 1.6, a: 6.4, r: 7 }, vif: { e: 1.3, a: 7.8, r: 11 } };
+const VOLANT = { doux: { R: 135, e: 1.3, a: 6, r: 9 }, normal: { R: 115, e: 1.18, a: 7, r: 11 }, vif: { R: 95, e: 1.08, a: 8.2, r: 14 } };
 class Car {
   steerMax(v = this.v) { const q = VOLANT[S.set.volant] || VOLANT.doux; return Math.min(33 * RAD, Math.atan(2.55 * q.a / Math.max(0.5, v * v))); }
-  steerWant() { const q = VOLANT[S.set.volant] || VOLANT.doux, w = clamp(this.wheel / 180, -1, 1); return Math.sign(w) * Math.pow(Math.abs(w), q.e) * this.steerMax(); }
+  steerWant() { const q = VOLANT[S.set.volant] || VOLANT.doux, w = clamp(this.wheel / q.R, -1, 1); return Math.sign(w) * Math.pow(Math.abs(w), q.e) * this.steerMax(); }
   constructor(auto = true, k = 'citadine') { const A = this.A = AUTOS[k] || AUTOS.citadine; this.m = A.m; this.pitch = this.pv = this.lean = this.lv = 0; this.auto = auto || k === 'elec'; this.x = this.z = this.a = this.v = 0; this.thr = this.brk = this.clu = 0; this.hb = false; this.wheel = 0; this.gear = auto ? 1 : 0; this.sel = 'D'; this.rpm = 850; this.on = true; this.stalls = 0; this.slope = 0; this.grip = 1; this.steerAdd = 0; this.acc = 0; this.roll = 0; }
   get kmh() { return Math.abs(this.v) * 3.6; }
   delta() { return (this.st || 0) + this.steerAdd; }
   start() { this.on = true; this.rpm = 850; }
   step(dt) {
-    const n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n, v0 = this.v; { const q = VOLANT[S.set.volant] || VOLANT.doux, d = this.steerWant() - (this.st || 0); this.st = (this.st || 0) + clamp(d * Math.min(1, q.r * dt), -1.1 * dt, 1.1 * dt); }
+    const n = Math.max(1, Math.ceil(dt / 0.004)), h = dt / n, v0 = this.v; { const q = VOLANT[S.set.volant] || VOLANT.doux, d = this.steerWant() - (this.st || 0); this.st = (this.st || 0) + clamp(d * Math.min(1, q.r * dt), -1.9 * dt, 1.9 * dt); }
     for (let i = 0; i < n; i++) { this.auto ? this.dAuto(h) : this.dMan(h); }
     const d = clamp(this.delta(), -0.6, 0.6); let yaw = this.v * Math.tan(d) / 2.55; const lat = Math.abs(yaw * this.v), mx = 8.3 * this.grip * this.A.g; if (lat > mx) yaw *= mx / lat; this.slide = lat > mx * 1.02;
     this.a += yaw * dt; this.x += Math.cos(this.a) * this.v * dt; this.z += Math.sin(this.a) * this.v * dt; this.acc = lerp(this.acc, (this.v - v0) / Math.max(dt, 1e-4), Math.min(1, dt * 6)); this.roll = lerp(this.roll, yaw * this.v, Math.min(1, dt * 5)); this.yaw = yaw;
@@ -32,7 +32,7 @@ class Car {
   dAuto(h) {
     if (this.sel === 'P') { this.hbP = true; this.v = 0; this.rpm = 850; return; } const dir = this.sel === 'R' ? -1 : this.sel === 'N' ? 0 : 1, k = this.v * 3.6 * dir;
     let F = 0; if (dir) { const cr = k < 7 && this.brk < 0.08 && !this.hb ? (7 - k) * 260 * this.m / 1180 + Math.max(0, dir * this.slope) * this.m * 9 : 0; F = dir * Math.max(cr, Math.min(this.A.f, this.A.p / Math.max(Math.abs(this.v), 6)) * Math.pow(this.thr, 1.25)); if (this.thr < 0.03 && k > 9) F -= dir * (this.A.snd === 'elec' ? 1500 : 200 + k * 5); if (dir < 0 && k > 14) F = 0; }
-    this.gear = k < 16 ? 1 : k < 32 ? 2 : k < 52 ? 3 : k < 78 ? 4 : 5; const wr = Math.abs(this.v) / RW * GEARS[this.gear] * FINAL * 9.55; this.rpm += (Math.max(850 + this.thr * 900 * (k < 8 ? 1 : 0.3), wr) - this.rpm) * h * 7; this.move(F, h);
+    const g0 = this.gear; this.gear = k < 16 ? 1 : k < 32 ? 2 : k < 52 ? 3 : k < 78 ? 4 : 5; const wr = Math.abs(this.v) / RW * GEARS[this.gear] * FINAL * 9.55; this.rpm += (Math.max(850 + this.thr * 900 * (k < 8 ? 1 : 0.3), wr) - this.rpm) * h * 7; if (this.gear > g0 && this.thr > 0.1 && this.A.snd !== 'elec') this.sh = 0.2; if (this.sh > 0) { this.sh -= h; F *= 0.3; } this.move(F, h);
   }
   dMan(h) {
     const r = GEARS[this.gear] * FINAL, we = this.rpm / 9.549, ww = this.v / RW * r; let Tc = 0;

@@ -71,14 +71,12 @@ textarea,input[type=search],input[type=text]{width:100%;min-height:48px;padding:
 .sim .hb{width:46px;height:46px;border-radius:13px;background:rgba(17,26,52,.86);display:grid;place-items:center;color:#fff;flex:none;border:0}
 .sim .gps{flex:1;display:flex;gap:10px;align-items:center;min-height:46px;padding:6px 12px;border-radius:13px;background:rgba(17,26,52,.86);font-size:15px;line-height:1.2}
 .sim .gps svg{width:30px;height:30px;flex:none}
-.sim .coach{position:absolute;left:8px;right:8px;top:62px;display:flex;justify-content:center;pointer-events:none}
+.sim .coach{position:absolute;z-index:4;left:8px;right:8px;top:62px;display:flex;justify-content:center;pointer-events:none}
 .sim .coach div{max-width:460px;padding:9px 14px;border-radius:13px;background:#fffdf5;color:#1d2b4f;border:2px solid #1d2b4f;font-size:15px;line-height:1.3;box-shadow:0 3px 0 #1d2b4f}
 .sim .coach div.ok{background:#e3f6ea;color:#14522f;border-color:#14522f;box-shadow:0 3px 0 #14522f}
 .sim .coach div.ko{background:#fde6e4;color:#8d1f1f;border-color:#8d1f1f;box-shadow:0 3px 0 #8d1f1f}
 .sim .dash{position:absolute;left:0;right:0;bottom:0;height:var(--dh,268px);background:linear-gradient(#2a3040,#12161f);border-top:4px solid #0a0d14;box-shadow:0 -10px 24px rgba(0,0,0,.35)}
 .sim .cl{position:absolute;left:10px;top:-64px;display:flex;gap:8px;align-items:center}
-.sim .spd{min-width:84px;padding:4px 10px 5px;border-radius:13px;background:rgba(10,13,20,.9);text-align:center;line-height:1;font:800 30px Nunito,system-ui,sans-serif}
-.sim .spd small{display:block;font-size:13px;opacity:.75;margin-top:2px}.sim .spd.over{color:#ff8a80}
 .sim .lim{width:50px;height:50px;border-radius:50%;background:#fff;border:6px solid #d5202a;color:#111;display:grid;place-items:center;font:800 19px Nunito,sans-serif}
 .sim .cr{position:absolute;right:10px;top:-62px;display:flex;gap:8px}
 .sim .key{min-width:46px;height:46px;padding:0 8px;border-radius:13px;background:rgba(10,13,20,.9);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid #4a5368}
@@ -120,3 +118,16 @@ textarea,input[type=search],input[type=text]{width:100%;min-height:48px;padding:
 @media(max-height:520px){.sim .carte:not(.big){left:auto;right:8px}}
 html,body,button,a,.btn,.opt,.chip,.dlg,.sim *{touch-action:manipulation}
 .sim,.sim canvas,.sim .wheel,.sim .wheel *,.sim .ped,.sim .ped *,.sim .key,.sim .hb{touch-action:none}.sim .ask,.sim .ask *{touch-action:pan-y}
+/* habitacle : tableau de bord, compteur à aiguille, pédales en alu */
+.sim .dash{background:radial-gradient(120% 90% at 30% 0,#2b2e35 0,#1a1c21 45%,#0d0e11 100%);border-top:0;box-shadow:inset 0 14px 18px -10px #000,inset 0 1px 0 #3c4049}
+.sim .dash:before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background:repeating-radial-gradient(circle at 1px 1px,#ffffff0d 0 1px,#0000 1px 4px);background-size:4px 4px}
+.sim .cl{top:-94px;align-items:flex-end}
+.sim .spd{position:relative;width:90px;height:90px;filter:drop-shadow(0 3px 6px #000a)}.sim .spd svg{position:absolute;inset:0;width:100%;height:100%}
+.sim .spd b{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:800 20px/1 Nunito,system-ui,sans-serif}.sim .spd small{display:block;font-size:11px;opacity:.75;margin-top:1px;font-weight:700}.sim .spd.over b{color:#ff8a80}
+.sim .ped{background:repeating-linear-gradient(90deg,#0000 0 9px,#0002 9px 10px),linear-gradient(160deg,#c3c8cf,#7f858f 45%,#a6acb5 70%,#6b717b);border:2px solid #0a0b0e;border-radius:12px;box-shadow:0 5px 0 #0a0b0e,inset 0 1px 0 #fff9;color:#fff}
+.sim .ped:before{content:"";position:absolute;inset:14px 11px 34px;border-radius:7px;background:radial-gradient(circle,#15171b 0 5px,#0000 5.5px) 0 0/19px 21px;opacity:.85}
+.sim .ped i{opacity:.62}.sim .ped span{background:#0d0f13d9;border-radius:7px;padding:3px 7px}
+.sim .key,.sim .hb{background:linear-gradient(#2a2e36,#14161b);border:1px solid #4a505b;box-shadow:0 2px 0 #050608,inset 0 1px 0 #ffffff24}
+.sim .key.on,.sim .fcol .on{background:#ffcf1a;color:#1d2b4f}.sim .key.bl.on{background:#2fd56b;color:#04240f}
+.sim .wheel{filter:drop-shadow(0 6px 8px #000b)}
+@media(max-width:519px){.sim.man .cl{top:-70px}.sim.man .spd{width:68px;height:68px}.sim.man .spd b{font-size:15px;bottom:4px}.sim.man .spd small{font-size:9.5px}}
