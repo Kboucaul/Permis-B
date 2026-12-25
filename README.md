@@ -1,6 +1,8 @@
 # Cahier de l'apprentissage · Permis B
 
-Le code de la route et la conduite : 21 cours, exercices corrigés, 6 ateliers pratiques, simulateur de conduite 3D, balade libre (4 voitures, lumière du jour, radio, imprévus), examens blancs et programme contre la peur de conduire.
+Le code de la route et la conduite : 21 cours, exercices corrigés, examen blanc en situation (40 scènes 3D), code en voiture, 19 ateliers, simulateur de conduite 3D, conduite dans les vraies rues de Nantes et programme contre la peur de conduire.
+
+Carte de Nantes : © les contributeurs d'OpenStreetMap, licence ODbL. Les rues et les immeubles sont téléchargés par le téléphone depuis l'API Overpass, puis gardés en mémoire.
 
 Le site est publié par GitHub Pages à chaque envoi sur `main`.
 

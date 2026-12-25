@@ -92,6 +92,6 @@ const ATEL = [
   ['voy', 'gauge', 'Voyants et vérifications', 'le tableau de bord et l\'inspecteur', '#e6b98a', voyants, () => S.lab.voy ? `meilleur score : ${S.lab.voy}/10` : 'à découvrir'],
   ['pan', 'sign', 'Atelier panneaux', `${Object.keys(PAN).length} panneaux dessinés et expliqués`, '#ff9d97', panneaux, () => `${Object.keys(PAN).filter(k => (S.pan[k] || 0) >= 2).length} bien connus`]
 ];
-const atelHtml = () => `<div class="tools">${ATEL.map((a, i) => `<button class="tool star" style="--c:${a[4]}" data-at="${i}">${ic(a[1])}<span>${a[2]}<small>${a[3]}</small><small><b>${a[6]()}</b></small></span></button>`).join('')}</div>`;
-const atelBind = () => $$('[data-at]').forEach(b => b.onclick = () => go(ATEL[+b.dataset.at][5]));
+const atelHtml = () => ATGR.map(([t, d, L], g) => `<h2 class="sec">${t} <small>${d}</small></h2><div class="tools">${L.map((a, i) => `<button class="tool star" style="--c:${a[4]}" data-at="${g}.${i}">${ic(a[1])}<span>${a[2]}<small>${a[3]}</small><small><b>${a[6]()}</b></small></span></button>`).join('')}</div>`).join('');
+const atelBind = () => $$('[data-at]').forEach(b => b.onclick = () => { const [g, i] = b.dataset.at.split('.'); go(ATGR[+g][2][+i][5]); });
 function ateliers() { page(`${bkBtn()}${head('Ateliers pratiques', 'On apprend avec les mains. Chaque atelier calcule le vrai résultat de tes gestes.')}<div style="margin-top:16px">${atelHtml()}</div>`, '#ffcf1a'); back(); atelBind(); }
