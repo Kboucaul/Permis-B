@@ -99,6 +99,9 @@ const back = (f = home, t = 'Accueil') => { const b = $('#bk'); if (b) b.onclick
 const bkBtn = (t = 'Accueil') => `<button class="back" id="bk">${ic('back')} ${t}</button>`;
 const head = (t, p, tag) => `<header class="mhead">${tag ? `<span class="tag" style="background:#fff5;color:inherit">${tag}</span>` : ''}<h2>${t}</h2>${p ? `<p style="margin:6px 0 0;font-weight:700">${p}</p>` : ''}</header>`;
 const starsH = n => `<span class="stars" aria-label="${n} étoiles sur 3">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" fill="${i <= n ? '#ffb800' : 'none'}" stroke="${i <= n ? '#1d2b4f' : 'currentColor'}" stroke-width="1.5">${IC.star}</svg>`).join('')}</span>`;
+// Un ennui ne doit jamais arrêter la partie : on le note dans le téléphone, et on continue
+function incident(e, ou) { const m = `${ou} : ${String(e && e.message || e).slice(0, 90)} ${String(e && e.stack || '').split('\n').slice(0, 3).map(l => (l.match(/(?:at )?([\w$.]{2,30})[ @(]/) || [])[1] || '').filter(Boolean).join(' < ')}`.trim(); if (incident.m === m) return; incident.m = m; try { console.warn('incident', m); localStorage.setItem(KEY + '-souci', JSON.stringify({ t: Date.now(), m })); } catch { /* rien */ } }
+const essai = (f, ou) => { try { return f(); } catch (e) { incident(e, ou); } };
 function dialog(html, c) { const d = document.createElement('div'); d.className = 'dlg'; d.setAttribute('role', 'dialog'); d.style.setProperty('--c', c || '#ffcf1a'); d.innerHTML = `<div>${html}</div>`; document.body.append(d); $('button', d)?.focus({ preventScroll: true }); return d; }
 const seg = (id, val, opts) => `<div class="seg" id="${id}" role="group">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(v) === String(val) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
 const onSeg = (id, f) => $$(`#${id} button`).forEach(b => b.onclick = () => { $$(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); f(b.dataset.v); });

@@ -35,18 +35,18 @@ function detail(m, wet, ciel, vol) { // la couleur du sommet dit la matière ; l
         #else
         if(up>.55&&(vWp.y<1.6||up>.985)){ float big=texture2D(tA,p*.021).b, mid=texture2D(tA,p*.09).b;
           if(k.g>k.r*1.12&&k.g>k.b*1.35||(sat>.45&&k.r>k.b*2.&&mx<.75&&k.g>k.r*.6)){ float a=ph(texture2D(tA,p*.34).g), b=ph(texture2D(tA,vec2(p.y,-p.x)*.093).g); diffuseColor.rgb*=(.12+a*.5+b*.42)*(.45+big*1.05); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.3,1.02,.62),smoothstep(.5,.75,mid)*.6); }
-          else if(sat<.62&&mx<.34){ gbit=1.; vec2 q=vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8); float h=texture2D(tA,p*.62).r, h2=texture2D(tA,p*.62+uS.xz*.0035).r, c=ph(texture2D(tA,q*.23).r), g=1.-smoothstep(9.,34.,loin);
-            float gr=mix(1.,ph(h)*(1.+(h-h2)*3.2),.45+g*.75)*mix(1.,c,.8); diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.33))),diffuseColor.rgb,.3)*vec3(1.05,1.,.95)*gr*(.2+big*.42+mid*.28);
-            float cr=smoothstep(.014,.0,abs(texture2D(tA,p*.037+.3).b-.5))*smoothstep(.5,.62,big); diffuseColor.rgb*=1.-cr*.4*g; float mou=uW*(.55+.45*smoothstep(.5,.62,mid)); diffuseColor.rgb*=1.-mou*.5; float fl=uW*smoothstep(.56,.64,mid*.6+big*.4); mire=ras*mix(.26,.5,uW)+fl*(.16+.6*pow(1.-clamp(V_.y,0.,1.),2.)); }
+          else if(sat<.62&&mx<.34){ gbit=.9; vec2 q=vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8); float h=texture2D(tA,p*.62).r, h2=texture2D(tA,p*.62+uS.xz*.0035).r, c=ph(texture2D(tA,q*.23).r), g=1.-smoothstep(9.,34.,loin);
+            float gr=mix(1.,ph(h)*(1.+(h-h2)*4.6),.5+g*.8)*mix(1.,c,.85); float h3=ph(texture2D(tA,q*1.9).r); gr*=mix(1.,.55+h3*.45,(1.-smoothstep(3.,15.,loin))*.85); diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.33))),diffuseColor.rgb,.3)*vec3(1.,1.,1.)*gr*(.34+big*.62+mid*.44);
+            float cr=smoothstep(.012,.0,abs(texture2D(tA,p*.037+.3).b-.5+(h-.6)*.02))*smoothstep(.46,.6,big); diffuseColor.rgb*=1.-cr*.62*g; float mou=uW*(.55+.45*smoothstep(.5,.62,mid)); diffuseColor.rgb*=1.-mou*.5; float fl=uW*smoothstep(.56,.64,mid*.6+big*.4); mire=ras*mix(.1,.5,uW)+fl*(.16+.6*pow(1.-clamp(V_.y,0.,1.),2.)); }
           else if(sat>.3&&sat<.62&&mx>.3&&mx<.72){ float a=ph(texture2D(tB,p*.4).r); diffuseColor.rgb*=mix(1.,a,.85)*(.62+mid*.5)*mix(1.,.6,uW); mire=ras*mix(.16,.45,uW); }
-          else if(sat<=.3&&mx>.3&&mx<.72){ float a=ph(texture2D(tA,p*.36).a), b=ph(texture2D(tA,p*.5).r); diffuseColor.rgb*=mix(1.,a,.8)*mix(1.,b,.5)*vec3(.97,.96,.95)*(.42+mid*.42+big*.3)*mix(1.,.62,uW); mire=ras*mix(.18,.45,uW); }
+          else if(sat<=.3&&mx>.3&&mx<.72){ gbit=.5; float a=ph(texture2D(tA,p*.36).a), b=ph(texture2D(tA,p*.5).r); diffuseColor.rgb*=mix(1.,a,.8)*mix(1.,b,.5)*vec3(.97,.96,.95)*(.42+mid*.42+big*.3)*mix(1.,.62,uW); mire=ras*mix(.18,.45,uW); }
           else if(sat<.12&&mx>=.72){ float h=ph(texture2D(tA,p*.62).r); diffuseColor.rgb*=.5+.5*smoothstep(.25,.75,h*.55+mid*.45); mire=ras*uW*.5; }
           else if(mx>=.72){ diffuseColor.rgb*=mix(1.,ph(texture2D(tA,p*.9).r),.8)*(.7+mid*.35); } }
         else if(up>.16&&vWp.y>=1.6){ float n=sqrt(max(1.-up*up,.04)); vec2 q=vec2(dot(p,tg),vWp.y/n)*.42; diffuseColor.rgb*=mix(1.,ph(texture2D(tB,q).g),.85)*(.7+.6*texture2D(tA,p*.05).b); }
         else if(up<=.16){ vec2 q=vec2(dot(p,tg),vWp.y); diffuseColor.rgb*=mix(1.,ph(texture2D(tB,q*.36).a),.75)*mix(1.,ph(texture2D(tB,q*.5).b),.5)*(.82+.36*texture2D(tA,q*.06).b); }
         else diffuseColor.rgb*=.86+.28*texture2D(tA,p*.16).b;
         #endif
-      }`).replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(dot(gl_FragColor.rgb,vec3(.3,.55,.15))),gbit*.62);\ngl_FragColor.rgb=mix(gl_FragColor.rgb,uC*.9+.015,clamp(mire,0.,.85));\n#include <tonemapping_fragment>');
+      }`).replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb=mix(gl_FragColor.rgb,uC*.9+.015,clamp(mire,0.,.85));\ngl_FragColor.rgb=mix(gl_FragColor.rgb,dot(gl_FragColor.rgb,vec3(.3,.55,.15))*vec3(.985,1.,1.03),gbit);\n#include <tonemapping_fragment>');
   }; m.customProgramCacheKey = () => 'sol' + (wet ? 1 : 0) + (vol ? 'v' : ''); return m;
 }
 // Reflets : une vraie rue photographiée à 360°, de jour, au couchant ou de nuit

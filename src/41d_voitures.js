@@ -133,7 +133,7 @@ function atlasVoiture(nom, livree = '') {
 // Vernis : la teinte ne colore que la tôle ; vitres et laque reflètent la rue, le plastique non
 function matVoiture(W, nom, livree = '') {
   const S = W.matV || (W.matV = {}), k = nom + livree; if (S[k]) return S[k]; const nuit = W.night;
-  const m = new THREE.MeshPhongMaterial({ map: ATLAS['gros_' + nom] || atlasVoiture(nom, livree), envMap: W.env, combine: THREE.MixOperation, reflectivity: 1, shininess: 140, specular: nuit ? '#3a3a3a' : '#ffffff' });
+  const m = new THREE.MeshPhongMaterial({ map: ATLAS['gros_' + nom] || atlasVoiture(nom, livree), envMap: W.env, combine: THREE.MixOperation, reflectivity: 1, shininess: 140, specular: nuit ? '#3a3a3a' : '#404040' });
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `vec4 tx=texture2D(map,vUv); tx.rgb=pow(tx.rgb,vec3(2.2)); float tole=smoothstep(.36,.62,tx.a), bril=smoothstep(.08,.26,tx.a);
       #ifdef USE_COLOR
         vec3 tnt=vColor;
