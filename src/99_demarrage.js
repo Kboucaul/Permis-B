@@ -6,4 +6,5 @@
   document.addEventListener('dblclick', e => e.preventDefault(), nz); for (const g of ['gesturestart', 'gesturechange']) document.addEventListener(g, e => { if ($('.sim')) e.preventDefault(); }, nz); }
 $('#logo').onclick = () => go(home);
 home();
+Trajet.reprendre();
 initCloud();
