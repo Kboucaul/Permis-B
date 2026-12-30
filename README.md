@@ -50,3 +50,10 @@ PlayStation, Xbox et manettes compatibles, en Bluetooth ou en USB : conduite, vi
 ## Moteur d'image
 
 Bruit procédural, relief (normal maps), rugosité, occlusion ambiante, ciels HDR calculés pour l'appli, ombres douces, réflexion plane sur sol mouillé, diffusion sous la surface (feuilles, peau), particules, lumière volumétrique, flou de mouvement et étalonnage. Trois niveaux de qualité, réglés automatiquement selon le téléphone.
+
+## Monaco et le relief
+
+- `src/47g_monaco_donnees.js` contient la ville : rues, immeubles et côte © les contributeurs d'OpenStreetMap (extrait de juillet 2012, ODbL), et une grille d'altitudes NASA SRTM recalée sur une centaine de repères. Rien n'est téléchargé.
+- `src/47f_relief.js` donne une altitude à chaque point de chaque rue (pente douce, écart mini entre deux étages), puis pose le terrain, les murs de soutènement, les ponts et les tunnels. La voiture, la circulation, les piétons et la police restent à leur étage.
+- `src/49b_monaco.js` : lieux, hauteurs d'immeubles imaginées, palmiers, yachts, page de départ. La « GT Azurine » est une voiture inventée.
+- `src/47h_hollande.js` : tulipes et moulins devant les maisons de la rue Pierre Abélard, à Nantes.

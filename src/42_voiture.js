@@ -5,6 +5,7 @@ const biteOf = p => { const t = clamp((0.64 - p) / 0.36, 0, 1); return t * t * (
 const AUTOS = {
   citadine: { n: 'Citadine', d: 'Légère et facile, comme à l\'auto-école', col: '#d8343c', m: 1180, p: 74000, f: 5400, g: 1, eye: 1.24, snd: 'ess', tq: 1, sc: [1, 1, 1] },
   coupe: { n: 'Coupé sport', d: 'Basse, vive, elle colle à la route', col: '#1f4fa8', m: 1290, p: 175000, f: 8600, g: 1.12, eye: 1.08, snd: 'sport', tq: 1.75, sc: [1, 1, 1] },
+  gt: { n: 'GT Azurine', d: 'Sportive originale, moteur à l\'arrière : elle bondit en montée', col: '#d8601c', m: 1430, p: 295000, f: 12200, g: 1.22, eye: 1.04, snd: 'boxer', tq: 2.4, sc: [1, 1, 1], vm: 74, vk: 2.7, cab: 1.7 },
   van: { n: 'Van aménagé', d: 'Haut perché, lourd, on prend son temps', col: '#5b9a8b', m: 1950, p: 92000, f: 6800, g: 0.9, eye: 1.72, snd: 'diesel', tq: 1.6, sc: [1, 1, 1] },
   elec: { n: 'Électrique', d: 'Silencieuse, elle freine quand tu lèves le pied', col: '#e9e9ec', m: 1520, p: 140000, f: 7600, g: 1.02, eye: 1.26, snd: 'elec', tq: 1, sc: [1, 1, 1] }
 };
@@ -23,7 +24,7 @@ class Car {
     const d = clamp(this.delta(), -0.6, 0.6); let yaw = this.v * Math.tan(d) / 2.55; const lat = Math.abs(yaw * this.v), mx = 10.2 * this.grip * this.A.g; if (lat > mx) yaw *= mx / lat; this.slide = lat > mx * 1.02;
     this.a += yaw * dt; this.x += Math.cos(this.a) * this.v * dt; this.z += Math.sin(this.a) * this.v * dt; this.acc = lerp(this.acc, (this.v - v0) / Math.max(dt, 1e-4), Math.min(1, dt * 6)); this.roll = lerp(this.roll, yaw * this.v, Math.min(1, dt * 5)); this.yaw = yaw;
     // suspension : la caisse plonge au freinage, se cabre à l'accélération, penche en virage, puis revient
-    const a = clamp((this.v - v0) / Math.max(dt, 1e-4), -8, 4); this.pv += (-(this.pitch - a * 0.0062) * 95 - this.pv * 8.5) * dt; this.pitch += this.pv * dt; this.lv += (-(this.lean - yaw * this.v * 0.0062 / this.A.g) * 80 - this.lv * 8) * dt; this.lean += this.lv * dt;
+    const a = clamp((this.v - v0) / Math.max(dt, 1e-4), -8, 4); this.pv += (-(this.pitch - a * 0.0062 * (a > 0 ? this.A.cab || 1 : 1)) * 95 - this.pv * 8.5) * dt; this.pitch += this.pv * dt; this.lv += (-(this.lean - yaw * this.v * 0.0062 / this.A.g) * 80 - this.lv * 8) * dt; this.lean += this.lv * dt;
   }
   move(F, h) { // forces résistantes : elles arrêtent la voiture mais ne la font jamais repartir
     const MASS = this.m; F -= MASS * 9.81 * Math.sin(this.slope); const res = MASS * 9.1 * this.grip * this.brk + (this.hb ? MASS * 4.5 : 0) + 130, drag = 0.42 * this.v * Math.abs(this.v); F -= drag;
@@ -31,7 +32,7 @@ class Car {
   }
   dAuto(h) {
     if (this.sel === 'P') { this.hbP = true; this.v = 0; this.rpm = 850; return; } const dir = this.sel === 'R' ? -1 : this.sel === 'N' ? 0 : 1, k = this.v * 3.6 * dir;
-    let F = 0; if (dir) { const cr = k < 7 && this.brk < 0.08 && !this.hb ? (7 - k) * 260 * this.m / 1180 + Math.max(0, dir * this.slope) * this.m * 9 : 0; F = dir * Math.max(cr, Math.min(this.A.f, this.A.p / Math.max(Math.abs(this.v), 6)) * Math.pow(this.thr, 1.25)) * clamp((2.5 + 46 * this.thr * this.thr - Math.abs(this.v)) / 2.5 + (this.slope * dir > 0.02 ? 0.5 : 0), k < 7 ? 1 : 0, 1); if (this.thr < 0.03 && k > 9) F -= dir * (this.A.snd === 'elec' ? 1500 : 200 + k * 5); if (dir < 0 && k > (this.arR || 14)) F = 0; }
+    let F = 0; if (dir) { const cr = k < 7 && this.brk < 0.08 && !this.hb ? (7 - k) * 260 * this.m / 1180 + Math.max(0, dir * this.slope) * this.m * 9 : 0; F = dir * Math.max(cr, Math.min(this.A.f, this.A.p / Math.max(Math.abs(this.v), 6)) * Math.pow(this.thr, 1.25)) * clamp((2.5 + (this.A.vm || 46) * Math.pow(this.thr, this.A.vk || 2) - Math.abs(this.v)) / 2.5 + (this.slope * dir > 0.02 ? 0.5 : 0), k < 7 ? 1 : 0, 1); if (this.thr < 0.03 && k > 9) F -= dir * (this.A.snd === 'elec' ? 1500 : 200 + k * 5); if (dir < 0 && k > (this.arR || 14)) F = 0; }
     const g0 = this.gear; this.gear = k < 16 ? 1 : k < 32 ? 2 : k < 52 ? 3 : k < 78 ? 4 : 5; const wr = Math.abs(this.v) / RW * GEARS[this.gear] * FINAL * 9.55; this.rpm += (Math.max(850 + this.thr * 900 * (k < 8 ? 1 : 0.3), wr) - this.rpm) * h * 7; if (this.gear > g0 && this.thr > 0.1 && this.A.snd !== 'elec') this.sh = 0.2; if (this.sh > 0) { this.sh -= h; F *= 0.3; } this.move(F, h);
   }
   dMan(h) {

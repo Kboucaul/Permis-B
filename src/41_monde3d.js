@@ -97,7 +97,7 @@ class PedMesh { // silhouette articulée : tête, cheveux, veste, bras et jambes
     this.legs = [-1, 1].map(s => { const l = new Geo(); l.cyl(0, -0.78 * h, 0, 0.055 * h, 0.09 * h, 0.8 * h, pa, 7); l.box(0.04, -0.79 * h, 0, 0.25 * h, 0.08, 0.1 * h, 0, [0.15, 0.13, 0.13]); return P(l, 0.82 * h, 0.09 * s * h); });
     this.arms = [-1, 1].map(s => { const l = new Geo(); l.cyl(0, -0.5 * h, 0, 0.038 * h, 0.055 * h, 0.52 * h, c.map(v => v * 0.92), 6); l.blob(0, -0.55 * h, 0, 0.05 * h, sk); return P(l, 1.37 * h, 0.235 * s * h); }); w.s.add(o);
   }
-  set(x, z, a, ph) { this.o.position.set(x, 0.1, z); this.o.rotation.y = -a; const k = Math.sin(ph) * 0.52; this.legs[0].rotation.z = k; this.legs[1].rotation.z = -k; this.arms[0].rotation.z = -k * 0.8; this.arms[1].rotation.z = k * 0.8; }
+  set(x, z, a, ph) { this.o.position.set(x, 0.1 + (this.y0 || 0), z); this.o.rotation.y = -a; const k = Math.sin(ph) * 0.52; this.legs[0].rotation.z = k; this.legs[1].rotation.z = -k; this.arms[0].rotation.z = -k * 0.8; this.arms[1].rotation.z = k * 0.8; }
 }
 
 // ——— Construction de la ville ———

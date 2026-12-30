@@ -1,5 +1,5 @@
 // ─── Sons : moteur selon la voiture, roulement, vent, pluie, klaxon, sirène, oiseaux et radio (tout est fabriqué par le code) ───
-const SND_ENG = { ess: [[1, 'sawtooth', 0.3], [0.5, 'triangle', 0.7], [1.51, 'triangle', 0.16]], sport: [[0.5, 'sawtooth', 0.42], [1, 'sawtooth', 0.3], [0.25, 'triangle', 0.6]], diesel: [[0.5, 'square', 0.2], [0.25, 'triangle', 0.9], [1, 'sawtooth', 0.14]], elec: [[6, 'sine', 0.2], [9.02, 'sine', 0.1], [0.5, 'triangle', 0.12]] };
+const SND_ENG = { ess: [[1, 'sawtooth', 0.3], [0.5, 'triangle', 0.7], [1.51, 'triangle', 0.16]], sport: [[0.5, 'sawtooth', 0.42], [1, 'sawtooth', 0.3], [0.25, 'triangle', 0.6]], boxer: [[0.5, 'sawtooth', 0.3], [1.5, 'sawtooth', 0.32], [1.02, 'triangle', 0.34], [3, 'sawtooth', 0.09], [0.25, 'triangle', 0.42]], diesel: [[0.5, 'square', 0.2], [0.25, 'triangle', 0.9], [1, 'sawtooth', 0.14]], elec: [[6, 'sine', 0.2], [9.02, 'sine', 0.1], [0.5, 'triangle', 0.12]] };
 const RADIO = [ // suites d'accords (demi-tons depuis do), tempo, gamme pour la mélodie
   { n: 'Radio éteinte' },
   { n: 'Lo-fi du soir', bpm: 74, ch: [[-3, 0, 4, 7], [2, 5, 9, 12], [-5, -1, 2, 5], [0, 4, 7, 11]], sc: [12, 14, 16, 19, 21], w: 'triangle', sw: 0.16, dr: 1 },
@@ -20,7 +20,7 @@ const Snd = {
     } catch { this.c = null; }
   },
   to(p, v, t = 0.08) { p.setTargetAtTime(v, this.c.currentTime, t); },
-  set(rpm, thr, on) { if (!this.c) return; const el = this.kind === 'elec', t = 0.05; this.o.forEach(([o, k]) => this.to(o.frequency, el ? 26 + rpm * 0.018 * k : rpm / 30 * k * (this.kind === 'sport' ? 1.35 : 1), t)); this.to(this.f.frequency, el ? 1500 : (this.kind === 'sport' ? 330 : 230) + rpm * 0.1 + thr * (this.kind === 'sport' ? 900 : 420)); this.to(this.g.gain, on ? (el ? 0.012 + thr * 0.02 : 0.04 + thr * 0.045) : 0); },
+  set(rpm, thr, on) { if (!this.c) return; const el = this.kind === 'elec', t = 0.05; this.o.forEach(([o, k]) => this.to(o.frequency, el ? 26 + rpm * 0.018 * k : rpm / 30 * k * (this.kind === 'sport' ? 1.35 : this.kind === 'boxer' ? 1.15 : 1), t)); this.to(this.f.frequency, el ? 1500 : (this.kind === 'sport' ? 330 : 230) + rpm * 0.1 + thr * (this.kind === 'sport' ? 900 : 420)); this.to(this.g.gain, on ? (el ? 0.012 + thr * 0.02 : 0.04 + thr * 0.045) : 0); },
   world({ v, wet, slide, brk, pass, out }) { // v en m/s
     if (!this.c) return; const k = out ? 1.5 : 1; this.to(this.roll.g.gain, Math.min(0.5, v * 0.013) * k, 0.15); this.to(this.roll.F.frequency, 180 + v * 16, 0.2); this.to(this.wind.g.gain, Math.min(0.16, v * v * 0.00017) * k, 0.2); this.to(this.rain.g.gain, wet * 0.09, 0.4); this.to(this.sq.g.gain, slide ? 0.16 : brk > 0.92 && v > 7 ? 0.08 : 0, 0.04); this.to(this.by.g.gain, pass * 0.3, 0.07);
   },
