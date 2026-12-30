@@ -31,7 +31,12 @@ Moteur 3D : three.js r128 (licence MIT). Polices : Nunito et Patrick Hand (licen
 - **Commerces, arrêts, mobilier, bâtiments publics** : OpenStreetMap, licence ODbL.
 - **Matières** (bitume, pavés, ardoise, pierre, crépi, plaque d'égout) : ambientCG, CC0, via le style d'OSM2World.
 - **Reflets sur les carrosseries** : panoramas Poly Haven, CC0.
-- Les voitures, le bus et le camion sont modelés par l'application, sans marque réelle.
+- **Voitures** : d'après deux véhicules fictifs, « aiSim Archer » (aiMotive, exemple ASAM OpenMATERIAL 3D, MPL 2.0, https://github.com/asam-ev/OpenMATERIAL-3D) et « Car Concept » (Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0, https://github.com/KhronosGroup/glTF-Sample-Assets), logos retirés. `outils/voitures.mjs` les simplifie et produit `src/41db_donnees_voitures.js`, qui reste sous ces mêmes licences ; `src/41da_vraies_voitures.js` en tire la citadine, la compacte, le SUV, la berline, le break et la mini.
+- Le van, le bus et le camion sont modelés par l'application. Aucune marque réelle.
+
+## Commandes au doigt
+
+Par défaut, on glisse le pouce gauche n'importe où près du volant (58 px suffisent pour braquer à fond) et une seule surface sert aux pédales : le doigt passe du frein à l'accélérateur sans se lever. Autres choix : flèches, volant rond, téléphone incliné. À l'horizontale, la route prend tout l'écran.
 
 ## Manette
 
