@@ -163,3 +163,22 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;
 .sim.cavale.fr .coach{left:8px;right:62px}.sim.pic .cav{display:none}.sim.cavale .lim,.sim.cavale .verre{visibility:hidden}
 @media(max-height:520px){.sim .cav{top:6px;padding:4px 12px 6px}.sim.cavale .gps{visibility:hidden}.sim .cav .et svg{width:19px;height:19px}.sim.cavale.fr .coach{left:120px;right:120px;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.sim .cav .et svg.on.cli{animation:none;opacity:.5}}
+
+/* ——— commandes au pouce ——— */
+.sim .zone{position:absolute;left:0;top:0;bottom:0;width:57%;touch-action:none;z-index:2}.sim.man .zone{width:46%}
+.sim .look{z-index:3;pointer-events:none}.sim .look .key{pointer-events:auto}.sim.fr .look .key{display:none}
+.sim .joy{position:absolute;left:0;top:0;opacity:0;transition:opacity .15s;pointer-events:none}.sim .joy.on{opacity:1}
+.sim .joy u{position:absolute;left:-84px;top:-26px;width:168px;height:52px;border-radius:26px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.4)}
+.sim .joy i{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border-radius:50%;background:#ffcf1a;border:3px solid #1d2b4f;box-shadow:0 3px 10px #000a}
+.sim .gest{position:absolute;left:44px;right:8px;top:12px;margin:0;text-align:center;font-size:14px;line-height:1.25;color:#ffcf1a;pointer-events:none}.sim .gest b{display:block;font-size:26px;line-height:1;animation:gest 1.4s ease-in-out infinite alternate}@keyframes gest{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+.sim.vu .gest,.sim:not(.p-pouce) .gest,.sim:not(.fr) .gest{display:none}
+.sim .fls{display:none}.sim.p-boutons .fls{display:flex;gap:10px;position:absolute;left:10px;top:12px;bottom:max(12px,env(safe-area-inset-bottom));width:calc(57% - 20px);z-index:3}.sim.p-boutons .wheel,.sim.p-boutons .zone{display:none}.sim.p-boutons:not(.fr) .fls{top:64px}.sim.man.p-boutons .fls{width:calc(46% - 20px)}
+.sim .fl{flex:1;border-radius:18px;border:2px solid #4a505b;background:linear-gradient(#2a2e36,#14161b);color:#fff;font:800 60px/1 Nunito,sans-serif;touch-action:none;padding:0 0 10px}.sim .fl.on{background:#ffcf1a;color:#1d2b4f}
+.sim .peds{left:59%;right:0;top:0;bottom:0;padding:12px 10px max(12px,env(safe-area-inset-bottom)) 4px;align-items:stretch;justify-content:flex-end;touch-action:none;z-index:2}.sim.man .peds{left:47%}
+.sim .peds .ped,.sim .peds .ped.gas{flex:1;width:auto;max-width:104px;height:auto;pointer-events:none}.sim .ped.on{filter:brightness(1.12);transform:translateY(3px);box-shadow:0 2px 0 #0a0b0e}
+.sim.pad .zone,.sim.pad .fls{display:none!important}
+@media(max-height:520px){.sim:not(.pad) .dash{height:100%;background:none;box-shadow:none;pointer-events:none}.sim .dash:before{display:none}.sim .dash>*{pointer-events:auto}.sim .look,.sim .cl{pointer-events:none!important}
+.sim .zone,.sim.man .zone{top:112px;width:46%}.sim .peds,.sim.man .peds{left:auto;padding-right:max(10px,env(safe-area-inset-right));width:212px;top:auto;height:190px}.sim.man .peds{width:270px}.sim .wheel,.sim.man .wheel{width:128px;height:128px;left:max(16px,env(safe-area-inset-left));bottom:14px;opacity:.86}.sim .look,.sim.man .look{left:160px;top:auto;bottom:16px;width:176px}
+.sim .cl,.sim.man .cl{top:auto;bottom:12px;left:50%;transform:translateX(-96%)}.sim .cr{top:auto;bottom:14px;left:50%;right:auto;transform:translateX(4px)}.sim .gear{top:auto;bottom:70px;right:50%;transform:translateX(50%)}.sim .gest{top:auto;bottom:150px;right:auto;width:200px}
+.sim.p-boutons .fls,.sim.man.p-boutons .fls,.sim.p-boutons:not(.fr) .fls{top:auto;height:128px;width:250px;left:max(12px,env(safe-area-inset-left));opacity:.88}.sim .ped{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.sim .gest b{animation:none}}
