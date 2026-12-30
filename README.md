@@ -40,7 +40,7 @@ Par défaut, on glisse le pouce gauche n'importe où près du volant (58 px suff
 
 ## Manette
 
-PlayStation, Xbox et manettes compatibles, en Bluetooth ou en USB : conduite, vibrations et navigation dans les menus. Commandes dans Conduite, « Jouer à la manette ».
+PlayStation, Xbox et manettes compatibles, en Bluetooth ou en USB : conduite, vibrations et navigation dans les menus. Commandes dans Conduite, « Jouer à la manette », et dans « Pause et réglages » pendant la conduite.
 
 ## Chocs et mode Cavale
 

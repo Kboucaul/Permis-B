@@ -152,7 +152,7 @@ html,body,button,a,.btn,.opt,.chip,.dlg,.sim *{touch-action:manipulation}
 .rue{height:min(46vh,340px);border-radius:14px;background:#1b2130 center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;cursor:grab}.rue p{margin:0;padding:18px}.vrl{font-size:14px;opacity:.8}
 a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center}
 .padf{outline:4px solid #ffcf1a!important;outline-offset:3px;border-radius:12px}
-.padt div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(29,43,79,.14)}.padt div:last-child{border-bottom:0}.padt b{flex:0 0 42%}.padt span{flex:1}
+.mfin{position:sticky;bottom:-18px;background:var(--paper2);padding:10px 0 14px;margin-bottom:-18px}.padt div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(29,43,79,.14)}.padt div:last-child{border-bottom:0}.padt b{flex:0 0 42%}.padt span{flex:1}
 .sim.pad .dash{height:0!important;border:0;background:none;box-shadow:none}.sim.pad .dash:before,.sim.pad .wheel,.sim.pad .peds,.sim.pad .look,.sim.pad .gear,.sim.pad .cr [data-a=cam]{display:none}.sim.pad .cl,.sim.pad .cr{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
 
 .sim .cav{position:absolute;z-index:4;left:104px;right:62px;max-width:300px;margin:0 auto;top:62px;padding:6px 12px 8px;border-radius:14px;background:rgba(17,25,48,.82);color:#fff;text-align:center;pointer-events:none}
@@ -168,7 +168,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;
 .sim .zone{position:absolute;left:0;top:0;bottom:0;width:57%;touch-action:none;z-index:2}.sim.man .zone{width:46%}
 .sim .look{z-index:3;pointer-events:none}.sim .look .key{pointer-events:auto}.sim.fr .look .key{display:none}
 .sim .joy{position:absolute;left:0;top:0;opacity:0;transition:opacity .15s;pointer-events:none}.sim .joy.on{opacity:1}
-.sim .joy u{position:absolute;left:-84px;top:-26px;width:168px;height:52px;border-radius:26px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.4)}
+.sim .joy u{position:absolute;left:calc(-26px - var(--c,78px));top:-26px;width:calc(52px + 2*var(--c,78px));height:52px;border-radius:26px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.4)}
 .sim .joy i{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border-radius:50%;background:#ffcf1a;border:3px solid #1d2b4f;box-shadow:0 3px 10px #000a}
 .sim .gest{position:absolute;left:44px;right:8px;top:12px;margin:0;text-align:center;font-size:14px;line-height:1.25;color:#ffcf1a;pointer-events:none}.sim .gest b{display:block;font-size:26px;line-height:1;animation:gest 1.4s ease-in-out infinite alternate}@keyframes gest{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
 .sim.vu .gest,.sim:not(.p-pouce) .gest,.sim:not(.fr) .gest{display:none}
@@ -181,4 +181,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;
 .sim .zone,.sim.man .zone{top:112px;width:46%}.sim .peds,.sim.man .peds{left:auto;padding-right:max(10px,env(safe-area-inset-right));width:212px;top:auto;height:190px}.sim.man .peds{width:270px}.sim .wheel,.sim.man .wheel{width:128px;height:128px;left:max(16px,env(safe-area-inset-left));bottom:14px;opacity:.86}.sim .look,.sim.man .look{left:160px;top:auto;bottom:16px;width:176px}
 .sim .cl,.sim.man .cl{top:auto;bottom:12px;left:50%;transform:translateX(-96%)}.sim .cr{top:auto;bottom:14px;left:50%;right:auto;transform:translateX(4px)}.sim .gear{top:auto;bottom:70px;right:50%;transform:translateX(50%)}.sim .gest{top:auto;bottom:150px;right:auto;width:200px}
 .sim.p-boutons .fls,.sim.man.p-boutons .fls,.sim.p-boutons:not(.fr) .fls{top:auto;height:128px;width:250px;left:max(12px,env(safe-area-inset-left));opacity:.88}.sim .ped{opacity:.9}}
+.sim .klx{position:absolute;right:10px;top:-142px;z-index:3;width:74px;height:70px;border-radius:20px;border:3px solid #1d2b4f;background:linear-gradient(#ffe05a,#ffc400);color:#1d2b4f;font:800 13px/1 Nunito,sans-serif;display:grid;place-items:center;align-content:center;gap:3px;box-shadow:0 5px 0 #0a0b0e;touch-action:none;padding:0}
+.sim .klx svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}.sim .klx.on{transform:translateY(4px);box-shadow:0 1px 0 #0a0b0e;background:#fff}.sim.pic .klx,.sim.pad .klx{display:none}
+@media(max-height:520px){.sim .klx{top:auto;bottom:76px;right:calc(218px + env(safe-area-inset-right))}.sim.man .klx{right:calc(280px + env(safe-area-inset-right));bottom:128px}.sim.man .gear,.sim.man .cr{left:auto;right:calc(280px + env(safe-area-inset-right));transform:none}.sim.man .gear{gap:4px}.sim.man .gear .key{min-width:0;width:44px;padding:0}.sim.man .cl{left:auto;right:calc(446px + env(safe-area-inset-right));transform:none}}
+@media(min-height:521px){.sim.man .klx{top:-196px}}
 @media(prefers-reduced-motion:reduce){.sim .gest b{animation:none}}
