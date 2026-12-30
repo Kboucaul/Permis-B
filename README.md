@@ -36,3 +36,7 @@ Moteur 3D : three.js r128 (licence MIT). Polices : Nunito et Patrick Hand (licen
 ## Manette
 
 PlayStation, Xbox et manettes compatibles, en Bluetooth ou en USB : conduite, vibrations et navigation dans les menus. Commandes dans Conduite, « Jouer à la manette ».
+
+## Moteur d'image
+
+Bruit procédural, relief (normal maps), rugosité, occlusion ambiante, ciels HDR calculés pour l'appli, ombres douces, réflexion plane sur sol mouillé, diffusion sous la surface (feuilles, peau), particules, lumière volumétrique, flou de mouvement et étalonnage. Trois niveaux de qualité, réglés automatiquement selon le téléphone.
