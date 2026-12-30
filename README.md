@@ -37,6 +37,11 @@ Moteur 3D : three.js r128 (licence MIT). Polices : Nunito et Patrick Hand (licen
 
 PlayStation, Xbox et manettes compatibles, en Bluetooth ou en USB : conduite, vibrations et navigation dans les menus. Commandes dans Conduite, « Jouer à la manette ».
 
+## Chocs et mode Cavale
+
+- En balade, le volant n'est jamais corrigé et la voiture n'est jamais replacée : murs, voitures, poteaux, arbres, bord de l'eau et piétons sont gérés dans `src/42c_chocs.js`.
+- « Cavale » (`src/48b_cavale.js`) est un jeu séparé des leçons : cinq étoiles de recherche, police qui suit les rues puis poursuit à vue, arrestation, reprise au commissariat ou chez soi. Pas de sang, pas d'enfant, chacun se relève.
+
 ## Moteur d'image
 
 Bruit procédural, relief (normal maps), rugosité, occlusion ambiante, ciels HDR calculés pour l'appli, ombres douces, réflexion plane sur sol mouillé, diffusion sous la surface (feuilles, peau), particules, lumière volumétrique, flou de mouvement et étalonnage. Trois niveaux de qualité, réglés automatiquement selon le téléphone.
