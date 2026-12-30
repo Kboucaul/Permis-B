@@ -92,5 +92,5 @@ function decor(W, net, near) { // campagne : sol ondulé et parcelles, lac, vign
 }
 class Passants { // gens qui se promènent sur les trottoirs
   constructor(W, net) { const R = Math.random, E = net.E.filter(e => !e.rural); this.L = [...Array(22)].map(() => { const e = pick(E), s = R() < 0.5 ? 1 : -1; return { e, s, o: (LW + (e.pk ? 2.3 : 0) + 1.5) * s, p: R() * e.len, d: R() < 0.5 ? 1 : -1, v: rnd(0.9, 1.5), m: new PedMesh(W, pick(['#d8a13a', '#b1405c', '#3a6ea8', '#5a8f5c', '#e8e3d8', '#6a5a8c', '#c96a3a']), R() < 0.18), h: R() * 6 }; }); }
-  step(dt, c) { for (const a of this.L) { a.p += a.d * a.v * dt; if (a.p > a.e.len - 3) { a.d = -1; } if (a.p < 3) a.d = 1; a.h += dt * a.v * 5.4; const q = at(a.e, a.p), x = q.x - Math.sin(q.a) * a.o, z = q.z + Math.cos(q.a) * a.o; a.m.o.visible = Math.abs(x - c.x) < 130 && Math.abs(z - c.z) < 130; if (a.m.o.visible) a.m.set(x, z, q.a + (a.d < 0 ? Math.PI : 0), a.h); } }
+  step(dt, c) { for (const a of this.L) { if (a.hs && gestes(a, dt)) continue; a.p += a.d * a.v * dt; if (a.p > a.e.len - 3) { a.d = -1; } if (a.p < 3) a.d = 1; a.h += dt * a.v * 5.4; const q = at(a.e, a.p), x = a.x = q.x - Math.sin(q.a) * a.o, z = a.z = q.z + Math.cos(q.a) * a.o; a.m.o.visible = Math.abs(x - c.x) < 130 && Math.abs(z - c.z) < 130; if (a.m.o.visible) a.m.set(x, z, q.a + (a.d < 0 ? Math.PI : 0), a.h); } }
 }

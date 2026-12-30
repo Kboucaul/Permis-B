@@ -31,7 +31,7 @@ class Car {
   }
   dAuto(h) {
     if (this.sel === 'P') { this.hbP = true; this.v = 0; this.rpm = 850; return; } const dir = this.sel === 'R' ? -1 : this.sel === 'N' ? 0 : 1, k = this.v * 3.6 * dir;
-    let F = 0; if (dir) { const cr = k < 7 && this.brk < 0.08 && !this.hb ? (7 - k) * 260 * this.m / 1180 + Math.max(0, dir * this.slope) * this.m * 9 : 0; F = dir * Math.max(cr, Math.min(this.A.f, this.A.p / Math.max(Math.abs(this.v), 6)) * Math.pow(this.thr, 1.25)); if (this.thr < 0.03 && k > 9) F -= dir * (this.A.snd === 'elec' ? 1500 : 200 + k * 5); if (dir < 0 && k > 14) F = 0; }
+    let F = 0; if (dir) { const cr = k < 7 && this.brk < 0.08 && !this.hb ? (7 - k) * 260 * this.m / 1180 + Math.max(0, dir * this.slope) * this.m * 9 : 0; F = dir * Math.max(cr, Math.min(this.A.f, this.A.p / Math.max(Math.abs(this.v), 6)) * Math.pow(this.thr, 1.25)); if (this.thr < 0.03 && k > 9) F -= dir * (this.A.snd === 'elec' ? 1500 : 200 + k * 5); if (dir < 0 && k > (this.arR || 14)) F = 0; }
     const g0 = this.gear; this.gear = k < 16 ? 1 : k < 32 ? 2 : k < 52 ? 3 : k < 78 ? 4 : 5; const wr = Math.abs(this.v) / RW * GEARS[this.gear] * FINAL * 9.55; this.rpm += (Math.max(850 + this.thr * 900 * (k < 8 ? 1 : 0.3), wr) - this.rpm) * h * 7; if (this.gear > g0 && this.thr > 0.1 && this.A.snd !== 'elec') this.sh = 0.2; if (this.sh > 0) { this.sh -= h; F *= 0.3; } this.move(F, h);
   }
   dMan(h) {
