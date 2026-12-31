@@ -54,6 +54,13 @@ Bruit procédural, relief (normal maps), rugosité, occlusion ambiante, ciels HD
 ## Monaco et le relief
 
 - `src/47g_monaco_donnees.js` contient la ville : rues, immeubles et côte © les contributeurs d'OpenStreetMap (extrait de juillet 2012, ODbL), et une grille d'altitudes NASA SRTM recalée sur une centaine de repères. Rien n'est téléchargé.
-- `src/47f_relief.js` donne une altitude à chaque point de chaque rue (pente douce, écart mini entre deux étages), puis pose le terrain, les murs de soutènement, les ponts et les tunnels. La voiture, la circulation, les piétons et la police restent à leur étage.
+- `src/47f_relief.js` calcule une seule surface d'altitude pour toute la ville : profil doux rue par rue, étalé sur une grille de 4 m (1 m là où deux rues se frôlent en lacets), puis raccordé au terrain mesuré. Rues, trottoirs, carrefours, terrain et mobilier s'y posent tous ; seuls les ponts et tunnels ont leur propre profil. Un dernier passage retire tout ce qui dépasserait dans le gabarit d'une voie. La voiture, la circulation, les piétons et la police restent à leur étage.
 - `src/49b_monaco.js` : lieux, hauteurs d'immeubles imaginées, palmiers, yachts, page de départ. La « GT Azurine » est une voiture inventée.
 - `src/47h_hollande.js` : tulipes et moulins devant les maisons de la rue Pierre Abélard, à Nantes.
+
+## Physique de la voiture (Rapier3D)
+
+- `src/47i_rapier.js` : en conduite libre en ville (Nantes, Monaco, Cavale), la voiture est un corps [Rapier3D](https://rapier.rs) (Dimforge, Apache-2.0) sur quatre roues suspendues. Les roues touchent les triangles réellement dessinés ; façades, murets, poteaux, arbres et voitures garées sont des volumes fixes.
+- Moteur, boîte, freins et direction restent ceux de `src/42_voiture.js` : la voiture se conduit pareil, Rapier gère l'adhérence, la pente, les trottoirs, les sauts et les chocs avec le décor. Les chocs avec les véhicules qui roulent passent toujours par `src/42c_chocs.js`.
+- Les leçons, l'examen et les ateliers gardent l'ancienne physique, réglée pour eux. Si `lib/rapier.js` ne se charge pas, la conduite libre s'en sert aussi.
+- `lib/rapier.js` est fabriqué par `outils/rapier_build.py` (paquet npm `@dimforge/rapier3d-compat` 0.19.3).

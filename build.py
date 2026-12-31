@@ -4,6 +4,7 @@ css = '\n'.join(open(f, encoding='utf8').read() for f in sorted(glob.glob('src/*
 js = '\n'.join(open(f, encoding='utf8').read() for f in sorted(glob.glob('src/*.js')))
 js = js.replace('« ', '«\u00a0').replace(' »', '\u00a0»')
 js, n = re.subn(r"const THREE_URL = '[^']+'", "const THREE_URL = 'lib/three-r128.min.js'", js); assert n == 1
+js, n = re.subn(r"s\.src = 'rapier\.js'", "s.src = 'lib/rapier.js'", js); assert n == 1  # moteur physique, chargé au départ d'une conduite libre
 polices = """@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(fonts/nunito.woff2) format('woff2')}
 @font-face{font-family:'Patrick Hand';font-display:swap;src:url(fonts/patrick-hand.woff2) format('woff2')}
 """
