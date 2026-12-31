@@ -68,3 +68,10 @@ Bruit procédural, relief (normal maps), rugosité, occlusion ambiante, ciels HD
 - Moteur, boîte, freins et direction restent ceux de `src/42_voiture.js` : la voiture se conduit pareil, Rapier gère l'adhérence, la pente, les trottoirs, les sauts et les chocs avec le décor. Les chocs avec les véhicules qui roulent passent toujours par `src/42c_chocs.js`.
 - Les leçons, l'examen et les ateliers gardent l'ancienne physique, réglée pour eux. Si `lib/rapier.js` ne se charge pas, la conduite libre s'en sert aussi.
 - `lib/rapier.js` est fabriqué par `outils/rapier_build.py` (paquet npm `@dimforge/rapier3d-compat` 0.19.3).
+
+## Bordeaux et Bruxelles
+
+- `src/49c_villes.js` : lieux, textes de page, adresses belges, plaques et styles d'immeubles. Les rouages sont ceux de Nantes (`pageVille(id)`, `reseauVille(id)`), et le centre et les limites de chaque ville sont dans `DEUX_VILLES` (`src/47f_relief.js`).
+- Bordeaux utilise les mêmes services que Nantes (OpenStreetMap, IGN, Base Adresse Nationale, Panoramax). Bruxelles se passe de l'IGN : les adresses viennent de [Photon](https://photon.komoot.io), et les hauteurs absentes de la carte sont imaginées.
+- Pour ajouter une ville : une entrée dans `DEUX_VILLES`, une dans `PAGES_V`, une liste de lieux dans `LIEUX_V`, et un bouton dans `volant()`.
+
