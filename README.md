@@ -12,6 +12,10 @@ Le site est publié par GitHub Pages à chaque envoi sur `main`.
 3. Augmente le numéro de version dans `sw.js` si tu changes une police, une icône ou `lib/`.
 4. Envoie sur `main`.
 
+## Ne montrer que la conduite en ville
+
+`let VILLE_SEULE = true;` dans `src/00_noyau.js` masque les cours, le code, les ateliers, les leçons et les examens. Avec `false`, tout revient, progression comprise.
+
 ## Ajouter un exercice
 Une ligne dans le champ `ex` d'un module (`src/10_`, `11_` ou `12_`), par exemple :
 `Q: Ma question ? | *Bonne réponse ; Mauvaise ; Mauvaise | L'explication.`

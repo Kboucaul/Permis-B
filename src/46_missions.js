@@ -31,7 +31,19 @@ function report(m, r, st, ret = conduite) {
   ${mods.length ? `<h3 class="sec" style="font-size:24px">À relire</h3><div class="tools">${mods.map(k => `<button class="tool" data-m="${k}">${ic(mod(k).ic)}<span>${esc(mod(k).t)}<small>le cours et ses exercices</small></span></button>`).join('')}</div>` : ''}<div class="acts" style="justify-content:flex-start"><button class="btn y" id="ag">Recommencer</button>${nx && r.ok ? `<button class="btn" id="nx">Leçon suivante : ${esc(nx.t)}</button>` : ''}</div>`, '#7fc4e8');
   back(ret); $('#ag').onclick = () => runMission(m, ret); if ($('#nx')) $('#nx').onclick = () => runMission(nx, ret); $$('[data-m]').forEach(b => b.onclick = () => go(modView, b.dataset.m));
 }
+function volant() { // l'accueil quand seule la conduite en ville est ouverte
+  CUR = 'home'; const s = S.set, H = (c, art, t, d, id, b) => `<div class="hero3" style="--c:${c}">${art}<div class="txt"><h2>${t}</h2><p>${d}</p><button class="btn y" id="${id}">${ic('wheel')} ${b}</button></div></div>`;
+  page(`${head('Prendre le volant', 'Choisis ta ville et roule. Pas de note, pas de leçon.')}
+  ${H('#8fd0b0', nantesArt(), 'Nantes, pour de vrai', 'Tape le nom de ta rue et conduis chez toi : les vraies rues, la Loire, les trams et le GPS.', 'nant', 'Conduire à Nantes')}
+  ${H('#ffb0a0', monacoArt(), 'Monaco, avec ses pentes', 'L\'épingle, le tunnel, le port et le Rocher, en vraies montées et vraies descentes. Sans Internet.', 'mona', 'Conduire à Monaco')}
+  ${H('#7fc4e8', sceneArt(), 'Valbourg, la petite ville', 'Une ville calme inventée, le lac et les collines autour. Sans Internet.', 'libre', 'Conduire à Valbourg')}
+  <button class="tool star" style="--c:#8fb4ff;width:100%;margin:4px 0 8px" id="cavb">${ic('bolt')}<span>Cavale<small>le jeu : la police te cherche dans toute la ville${S.lab.cav?.n ? `, record ${S.lab.cav.n.toLocaleString('fr-FR')}` : ''}</small></span></button>
+  <h2 class="sec">Mes réglages</h2><div class="note set"><div><span>Boîte de vitesses</span>${seg('sb', s.boite, [['auto', 'Automatique'], ['man', 'Manuelle']])}</div><div><span>Volant</span>${seg('sq', s.volant, VOLS)}</div><div><span>Comment tu tournes</span>${seg('sp', s.prise, prises())}</div><button class="btn ghost" id="mnt" style="width:100%;margin-top:8px">${ic('pad')} Jouer à la manette</button><button class="btn ghost" id="svg" style="width:100%;margin-top:8px">${ic('save')} Ma sauvegarde</button></div>
+  <p class="foot">Voitures : d'après « aiSim Archer » (aiMotive, exemple ASAM OpenMATERIAL 3D, licence MPL 2.0) et « Car Concept » (Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0), modifiées et simplifiées.</p>`, '#7fc4e8');
+  onSeg('sq', v => { s.volant = v; save(true); }); onSeg('sp', v => reglePrise(v)); onSeg('sb', v => { s.boite = v; save(true); }); const ville_ = f => () => { if (S.set.cav) S.set.cav.nantes = 0; go(f); }; $('#nant').onclick = ville_(nantes); $('#mona').onclick = ville_(monaco); $('#libre').onclick = () => go(balade); $('#cavb').onclick = () => go(cavale); $('#mnt').onclick = () => go(manettePage); $('#svg').onclick = () => go(sauvegarde); stats();
+}
 function conduite() {
+  if (VILLE_SEULE) return volant();
   const s = S.set, G = [['piste', 'Sur la piste', 'personne autour, aucun risque'], ['ville', 'En ville', 'une difficulté à la fois'], ['route', 'Route, voie rapide et conditions difficiles', 'quand la ville devient facile']]; let n = 0;
   page(`${bkBtn()}${head('Conduite', 'Le simulateur : une vraie ville, de la circulation, et un moniteur qui t\'explique chaque erreur.')}
   <div class="hero3" style="--c:#8fd0b0">${nantesArt()}<div class="txt"><h2>Nantes, pour de vrai</h2><p>Tape le nom de ta rue et conduis chez toi : les vraies rues, la Loire, les trams et le GPS.</p><button class="btn y" id="nant">${ic('wheel')} Conduire à Nantes</button></div></div>

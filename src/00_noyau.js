@@ -89,9 +89,11 @@ function xp(n) { S.xp += n; const d = today(); S.days[d] = (S.days[d] || 0) + n;
 function streak() { let n = 0, d = new Date(); if (!S.days[today(d)]) d.setDate(d.getDate() - 1); while (S.days[today(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
 const TITRES = [[0, 'Passager curieux'], [150, 'Élève au volant'], [450, 'Conducteur accompagné'], [1000, 'Conducteur appliqué'], [2000, 'Conducteur serein'], [3500, 'Prêt pour l\'examen'], [6000, 'As du volant']];
 const titre = () => [...TITRES].reverse().find(t => S.xp >= t[0]);
-function stats() { const e = $('#stats'); if (e) e.innerHTML = `<span class="stat" title="Jours de suite">${ic('flame')} ${streak()} j</span><span class="stat">${ic('bolt')} ${fr(S.xp)} XP</span><button class="stat" id="sfind" aria-label="Chercher dans le cours">${ic('find')}</button>`; const f = $('#sfind'); if (f) f.onclick = () => go(chercher); }
+function stats() { const e = $('#stats'); if (e && VILLE_SEULE) e.innerHTML = `<span class="stat" title="Kilomètres parcourus">${ic('road')} ${fr(S.lab.km || 0, 1)} km</span>`; else if (e) e.innerHTML = `<span class="stat" title="Jours de suite">${ic('flame')} ${streak()} j</span><span class="stat">${ic('bolt')} ${fr(S.xp)} XP</span><button class="stat" id="sfind" aria-label="Chercher dans le cours">${ic('find')}</button>`; const f = $('#sfind'); if (f) f.onclick = () => go(chercher); }
 
 // — Navigation —
+// true : l'appli ne montre que la conduite en ville. false : les cours, le code, les ateliers, les leçons et les examens reviennent, avec la progression
+let VILLE_SEULE = true;
 let CUR = '', leave = null;
 function go(f, ...a) { if (leave) { const l = leave; leave = null; l(); } CUR = f.name; f(...a); window.scrollTo(0, 0); }
 const page = (html, c = '#ffcf1a') => { app().innerHTML = `<div class="wrap" style="--c:${c};--on:${onC(c)}">${html}</div>`; };
