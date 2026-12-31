@@ -43,8 +43,9 @@ function chargerRues() { // toutes les rues de la ville, en un seul télécharge
 let eauP = null;
 function chargerEau() { // Loire, Erdre, Sèvre, bassins : contours fermés, découpés à la zone
   return eauP || (eauP = (async () => {
-    const c = await Coffre.get('eau' + NAN.v + NAN.z); if (c) return c; const els = await overpass(`[out:json][timeout:90][bbox:${NAN.bb.join()}];/*eau*/(way[natural=water];rel[natural=water];way[waterway=riverbank];rel[waterway=riverbank];);out geom;`, 100000), A = [], a = geoXZ(NAN.bb[2], NAN.bb[1]), b = geoXZ(NAN.bb[0], NAN.bb[3]);
-    for (const e of els) if (!/^(wastewater|fountain|basin)$/.test(e.tags?.water || '')) for (const r of anneaux(e)) { const k = coupeRect(r, a[0], a[1], b[0], b[1]); if (k.length > 2 && Math.abs(aire(k)) > 60) A.push(k); }
+    const c = await Coffre.get('eau' + NAN.v + NAN.z); if (c) return c; const els = await overpass(`[out:json][timeout:90][bbox:${NAN.bb.join()}];/*eau*/(way[natural=water];rel[natural=water];way[waterway=riverbank];rel[waterway=riverbank];${NAN.id === 'pf' ? `way[natural=coastline](${[-0.03, -0.045, 0.03, 0.045].map((d, i) => (NAN.bb[i] + d).toFixed(4)).join()});` : ''});out geom;`, 100000), A = [], a = geoXZ(NAN.bb[2], NAN.bb[1]), b = geoXZ(NAN.bb[0], NAN.bb[3]);
+    if (NAN.id === 'pf') { const L = els.filter(e => e.type === 'way' && e.tags?.natural === 'coastline').map(lignes); if (!L.length) throw Error('côte'); A.push(...oceans(L, a[0] - 3300, a[1] - 3200, b[0] + 3300, b[1] + 3200)); }
+    for (const e of els) if (e.tags?.natural !== 'coastline' && !/^(wastewater|fountain|basin)$/.test(e.tags?.water || '')) for (const r of anneaux(e)) { const k = coupeRect(r, a[0], a[1], b[0], b[1]); if (k.length > 2 && Math.abs(aire(k)) > 60) A.push(k); }
     await Coffre.put('eau' + NAN.v + NAN.z, A); return A;
   })().catch(() => { eauP = null; return []; }));
 }

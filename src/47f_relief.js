@@ -1,6 +1,6 @@
 // ─── Relief : altitudes, pentes, ponts, tunnels et mer. Sert à Monaco ; à Nantes tout reste à plat ───
 const DEUX_VILLES = { nantes: { lat: 47.2150, lon: -1.5540, bb: [47.180, -1.645, 47.297, -1.476], v: 3 }, bx: { lat: 44.8400, lon: -0.5740, bb: [44.800, -0.635, 44.905, -0.525], v: 'bx1', s: 'bx', dep: '33' },
-  br: { lat: 50.8466, lon: 4.3560, bb: [50.795, 4.300, 50.905, 4.425], v: 'br1', s: 'br' }, mc: { lat: 43.7384, lon: 7.4246, bb: [43.7215, 7.4005, 43.7545, 7.4475], v: 1, s: 'mc' } };
+  br: { lat: 50.8466, lon: 4.3560, bb: [50.795, 4.300, 50.905, 4.425], v: 'br1', s: 'br' }, pf: { lat: 47.1300, lon: -2.2150, bb: [47.100, -2.265, 47.172, -2.082], v: 'pf1', s: 'pf' }, mc: { lat: 43.7384, lon: 7.4246, bb: [43.7215, 7.4005, 43.7545, 7.4475], v: 1, s: 'mc' } };
 const enMC = () => NAN.id === 'mc', reglV = () => S.set[DEUX_VILLES[NAN.id].s || 'nan'] ||= {};
 function ville(id) { // change de ville : centre, limites, lieux connus
   if (NAN.id === id) return; const V = DEUX_VILLES[id]; Object.assign(NAN, { id, lat: V.lat, lon: V.lon, bb: V.bb, ville: V.bb, z: '', v: V.v }); M_LON = M_LAT * Math.cos(V.lat * RAD); ruesP = eauP = null; LIEUXN.splice(0, LIEUXN.length, ...LIEUX_V[id]()); NAN.dep = V.dep || '44'; NAN.nl = null; ADR.clear();

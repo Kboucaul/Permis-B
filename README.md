@@ -75,3 +75,6 @@ Bruit procédural, relief (normal maps), rugosité, occlusion ambiante, ciels HD
 - Bordeaux utilise les mêmes services que Nantes (OpenStreetMap, IGN, Base Adresse Nationale, Panoramax). Bruxelles se passe de l'IGN : les adresses viennent de [Photon](https://photon.komoot.io), et les hauteurs absentes de la carte sont imaginées.
 - Pour ajouter une ville : une entrée dans `DEUX_VILLES`, une dans `PAGES_V`, une liste de lieux dans `LIEUX_V`, et un bouton dans `volant()`.
 
+## Préfailles
+
+`src/49d_prefailles.js` : le trait de côte d'OpenStreetMap devient un contour de mer fermé (`oceans()`), avec des rochers à la place des quais, les plages au pied et des pêcheries inventées, posées au hasard le long de la côte. La zone va de la pointe Saint-Gildas à Pornic.

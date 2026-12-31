@@ -61,6 +61,7 @@ async function adresseBE(q) {
 function styleVille(b, S) {
   if (b.sv) return; b.sv = 1; const h1 = hachN(b.c[0] + 3, b.c[1]), h2 = hachN(b.c[1], b.c[0] + 11), loin = Math.hypot(b.c[0], b.c[1]) > 1400, maison = !b.y || /^(yes|house|residential|terrace|detached|semidetached_house)$/.test(b.y);
   if (NAN.id === 'bx') { if (!b.h && !b.l && maison && loin && S > 40 && S < 190) { b.l = h1 < 0.62 ? 1 : 2; b.an ||= 1900; } if (!b.to) b.to = 1; return; }
+  if (NAN.id === 'pf') { if (!b.h && !b.l && maison) b.l = S > 45 && h1 < 0.35 ? 2 : 1; if (maison && !(b.an < 1935 && h2 < 0.5)) { b.an = 1960; if (!b.to) b.to = h1 < 0.75 ? 1 : 2; } return; }
   if (!b.h && !b.l && maison) b.l = S < 40 ? 1 : S < 230 ? (h1 < 0.16 ? 2 : h1 < 0.72 ? 3 : 4) : S < 700 ? 4 + Math.floor(h1 * 3) : 5 + Math.floor(h1 * 4); const L = b.l || Math.round((b.h || 9) / 3.1); if (maison && !b.an) b.an = L < 6 && h2 < 0.8 ? 1905 : 1970; if (!b.to) b.to = L > 6 || b.an > 1950 && L > 4 ? 4 : h1 < 0.42 ? 1 : 2;
 }
 function plaqueBelge(C, x, y, R) { // fond blanc, caractères rouge rubis
