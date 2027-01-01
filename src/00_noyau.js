@@ -60,6 +60,7 @@ function save(quiet) {
   if (!quiet) S.t = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* rien */ }
   if (cloudOk && !quiet) { clearTimeout(cloudT); cloudT = setTimeout(pushCloud, 2500); }
+  if (!quiet && typeof comptePousse === 'function') comptePousse();
   stats();
 }
 async function pushCloud() { try { await cloud.set({ json: JSON.stringify(S), t: S.t }); } catch { /* réessai à la prochaine action */ } }

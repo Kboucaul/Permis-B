@@ -33,7 +33,7 @@ function report(m, r, st, ret = conduite) {
 }
 function volant() { // l'accueil quand seule la conduite en ville est ouverte
   CUR = 'home'; const s = S.set, H = (c, art, t, d, id, b) => `<div class="hero3" style="--c:${c}">${art}<div class="txt"><h2>${t}</h2><p>${d}</p><button class="btn y" id="${id}">${ic('wheel')} ${b}</button></div></div>`;
-  page(`${head('Prendre le volant', 'Choisis ta ville et roule. Pas de note, pas de leçon.')}
+  page(`${head('Prendre le volant', 'Choisis ta ville et roule. Pas de note, pas de leçon.')}<div id="duoh">${accueilAmis()}</div>
   ${H('#8fd0b0', nantesArt(), 'Nantes, pour de vrai', 'Tape le nom de ta rue et conduis chez toi : les vraies rues, la Loire, les trams et le GPS.', 'nant', 'Conduire à Nantes')}
   ${H('#f3cf8e', bordeauxArt(), 'Bordeaux', 'Les quais de la Garonne, les façades blondes, les échoppes et le tram.', 'bdx', 'Conduire à Bordeaux')}
   ${H('#f0a58c', bruxellesArt(), 'Bruxelles', 'Les maisons de brique, les boulevards, le canal, et les noms de rue en deux langues.', 'bxl', 'Conduire à Bruxelles')}
@@ -43,7 +43,7 @@ function volant() { // l'accueil quand seule la conduite en ville est ouverte
   <button class="tool star" style="--c:#8fb4ff;width:100%;margin:4px 0 8px" id="cavb">${ic('bolt')}<span>Cavale<small>le jeu : la police te cherche dans toute la ville${S.lab.cav?.n ? `, record ${S.lab.cav.n.toLocaleString('fr-FR')}` : ''}</small></span></button>
   <h2 class="sec">Mes réglages</h2><div class="note set"><div><span>Boîte de vitesses</span>${seg('sb', s.boite, [['auto', 'Automatique'], ['man', 'Manuelle']])}</div><div><span>Volant</span>${seg('sq', s.volant, VOLS)}</div><div><span>Comment tu tournes</span>${seg('sp', s.prise, prises())}</div><button class="btn ghost" id="mnt" style="width:100%;margin-top:8px">${ic('pad')} Jouer à la manette</button><button class="btn ghost" id="svg" style="width:100%;margin-top:8px">${ic('save')} Ma sauvegarde</button></div>
   <p class="foot">Voitures : d'après « aiSim Archer » (aiMotive, exemple ASAM OpenMATERIAL 3D, licence MPL 2.0) et « Car Concept » (Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0), modifiées et simplifiées.</p>`, '#7fc4e8');
-  onSeg('sq', v => { s.volant = v; save(true); }); onSeg('sp', v => reglePrise(v)); onSeg('sb', v => { s.boite = v; save(true); }); const ville_ = f => () => { if (S.set.cav) S.set.cav.nantes = 0; go(f); }; $('#nant').onclick = ville_(nantes); $('#bdx').onclick = ville_(bordeaux); $('#bxl').onclick = ville_(bruxelles); $('#pref').onclick = ville_(prefailles); $('#mona').onclick = ville_(monaco); $('#libre').onclick = () => go(balade); $('#cavb').onclick = () => go(cavale); $('#mnt').onclick = () => go(manettePage); $('#svg').onclick = () => go(sauvegarde); stats();
+  onSeg('sq', v => { s.volant = v; save(true); }); onSeg('sp', v => reglePrise(v)); onSeg('sb', v => { s.boite = v; save(true); }); const ville_ = f => () => { if (S.set.cav) S.set.cav.nantes = 0; go(f); }; $('#nant').onclick = ville_(nantes); $('#bdx').onclick = ville_(bordeaux); $('#bxl').onclick = ville_(bruxelles); $('#pref').onclick = ville_(prefailles); $('#mona').onclick = ville_(monaco); $('#libre').onclick = () => go(balade); $('#cavb').onclick = () => go(cavale); $('#mnt').onclick = () => go(manettePage); $('#svg').onclick = () => go(sauvegarde); stats(); lieAmis($('#duoh')); Duo.rend();
 }
 function conduite() {
   if (VILLE_SEULE) return volant();

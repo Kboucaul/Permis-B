@@ -8,3 +8,4 @@ $('#logo').onclick = () => go(home);
 home();
 Trajet.reprendre();
 initCloud();
+compteDebut();
