@@ -1,5 +1,5 @@
 // ─── Amis : qui est en ligne, où, et comment le rejoindre ───
-const OU_V = { nantes: 'à Nantes', bx: 'à Bordeaux', br: 'à Bruxelles', pf: 'à Préfailles', mc: 'à Monaco', vb: 'à Valbourg' };
+const OU_V = { nantes: 'à Nantes', pa: 'à Paris', bx: 'à Bordeaux', br: 'à Bruxelles', pf: 'à Préfailles', mc: 'à Monaco', vb: 'à Valbourg' };
 let AMIS = null, amisVus = null, pingT = 0, pingN = 0; // { amis, demandes, envoyees }
 const ilYa = s => s == null ? 'Hors ligne' : s < 3600 ? `Vu il y a ${Math.max(1, Math.round(s / 60))} min` : s < 86400 ? `Vu il y a ${Math.round(s / 3600)} h` : `Vu il y a ${Math.round(s / 86400)} jour${s >= 129600 ? 's' : ''}`;
 const ouEst = a => !a.ligne ? ilYa(a.vu) : a.ville && OU_V[a.ville] ? `En voiture ${OU_V[a.ville]}` : 'En ligne';

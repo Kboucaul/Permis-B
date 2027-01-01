@@ -97,3 +97,8 @@ Le compte est celui du Cahier du CAP Électricien et des Jeux de société : mê
 - Deux réglages indépendants, gardés entre les sessions : `S.set.ana` (analyse de conduite) et `S.set.regl` (règles enfreintes). Ils ne jouent qu'en conduite libre : les leçons et les examens notent toujours.
 - Manette : stick droit pour regarder autour, clic du stick gauche pour masquer l'affichage.
 - `VILLE_SEULE = false` dans `src/00_noyau.js` : cours, ateliers et code sont de retour.
+
+## Paris
+- `src/49e_paris.js` : lieux, style haussmannien (six niveaux, pierre blonde, balcons filants aux 2e et 5e étages, toits de zinc) et dix-neuf monuments modélisés dans le code à leurs vraies dimensions, posés à leurs vraies coordonnées (à quelques mètres près).
+- La zone chargée d'emblée va du Trocadéro à la Bastille et de Montparnasse à Montmartre. Ailleurs dans Paris, l'appli charge six kilomètres autour de l'adresse tapée.
+- La ville est à plat : Montmartre ne monte pas. De loin, le Sacré-Cœur est remonté à sa hauteur réelle.
