@@ -15,20 +15,20 @@ const Coffre = { // petit coffre sur le téléphone ; si le navigateur le refuse
   async get(k) { if (this.m.has(k)) return this.m.get(k); const d = await this.open(); if (!d) return undefined; return new Promise(ok => { try { const q = d.transaction('k').objectStore('k').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ok(undefined); } catch { ok(undefined); } }); },
   async put(k, v) { const d = await this.open(); if (!d) return void this.m.set(k, v); return new Promise(ok => { try { const t = d.transaction('k', 'readwrite'); t.objectStore('k').put(v, k); t.oncomplete = () => ok(); t.onerror = t.onabort = () => { this.m.set(k, v); ok(); }; } catch { this.m.set(k, v); ok(); } }); }
 };
-let ovN = 0; const dodo = ms => new Promise(r => setTimeout(r, ms));
+let ovN = 0, ovKo = 0; const dodo = ms => new Promise(r => setTimeout(r, ms));
 async function overpass(q, ms = 70000, essais = 5) { if (NAN.id === 'mc') return mcRepond(q); // serveurs publics et gratuits : on demande peu, on attend quand ils sont chargés, on change si l'un tombe
-  let err; for (let i = 0; i < essais; i++) {
-    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-    try { const r = await fetch(OVP[ovN % OVP.length], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: c.signal }); if (r.ok) { const j = await r.json(); if (!(j.remark && /error|timed out/i.test(j.remark)) && Array.isArray(j.elements)) { if (NAN.id === 'br') for (const e of j.elements) { const t = e.tags; if (t && t['name:fr']) { t.nl = t['name:nl']; t.name = t['name:fr']; } } return j.elements; } err = Error('incomplet'); } else err = Error('HTTP ' + r.status); } catch (e) { err = e; } finally { clearTimeout(t); }
+  let err; const SEC = NAN.id !== 'br' && /\/\*(rues|eau|carre)\*\//.test(q); if (SEC && ovKo > 2 && ovKo++ % 15) try { return await secoursIGN(q); } catch (e) { err = e; } for (let i = 0; i < (SEC ? Math.min(essais, 3) : essais); i++) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), SEC ? Math.min(ms, 45000) : ms);
+    try { const r = await fetch(OVP[ovN % OVP.length], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: c.signal }); if (r.ok) { const j = await r.json(); if (!(j.remark && /error|timed out/i.test(j.remark)) && Array.isArray(j.elements)) { if (NAN.id === 'br') for (const e of j.elements) { const t = e.tags; if (t && t['name:fr']) { t.nl = t['name:nl']; t.name = t['name:fr']; } } ovKo = 0; return j.elements; } err = Error('incomplet'); } else err = Error('HTTP ' + r.status); } catch (e) { err = e; } finally { clearTimeout(t); }
     ovN++; if (i < essais - 1) await dodo(700 + i * 1500);
-  } throw err;
+  } ovKo++; if (SEC) return secoursIGN(q); throw err;
 }
 const lignes = e => (e.geometry || []).filter(Boolean).map(p => geoXZ(p.lat, p.lon));
 const garde = (t = {}, L) => { const o = {}; for (const k of L) if (t[k] != null) o[k] = t[k]; return o; };
 let ruesP = null;
 function chargerRues() { // toutes les rues de la ville, en un seul téléchargement
   return ruesP || (ruesP = (async () => {
-    const id_ = NAN.id, c = id_ === 'mc' ? null : await Coffre.get('rues' + NAN.v + NAN.z); if (c && c.w && c.w.length) return c;
+    const id_ = NAN.id, c = id_ === 'mc' ? null : await Coffre.get('rues' + NAN.v + NAN.z); if (c && c.w && c.w.length && !(c.src && Date.now() - c.src > 2592e5)) return c;
     const els = await overpass(`[out:json][timeout:120][bbox:${NAN.bb.join()}];/*rues*/way[highway~"^(${NAN.id === 'nantes' ? '' : 'trunk|trunk_link|'}primary|secondary|tertiary|unclassified|residential|living_street|primary_link|secondary_link|tertiary_link|pedestrian|road)$"]->.r;way[highway=service][name][!service]->.s;(.r;.s;)->.r;.r out geom;node(w.r)[highway~"^(traffic_signals|stop|give_way|crossing)$"];out;way[railway=tram];out geom;node[railway=tram_stop];out;rel[type=restriction];out;`, 130000); if (NAN.id !== id_) throw Error('autre ville');
     const d = { w: [], n: {}, t: [], ts: [], rs: [], nl: {} }, id = new Map(), num = i => { let k = id.get(i); if (k == null) id.set(i, k = id.size); return k; };
     for (const e of [...els.filter(e => e.type === 'way'), ...els.filter(e => e.type !== 'way')]) { const t = e.tags || {}; if (/^trunk/.test(t.highway || '') && t.motorroad !== 'yes' && !(parseInt(t.maxspeed, 10) > 70)) t.highway = t.highway.replace('trunk', 'primary'); if (t.nl && t.highway && t.nl !== t.name) d.nl[t.name] = t.nl;
@@ -37,7 +37,7 @@ function chargerRues() { // toutes les rues de la ville, en un seul télécharge
       else if (e.type === 'node' && t.railway === 'tram_stop') d.ts.push([...geoXZ(e.lat, e.lon), t.name || '']);
       else if (e.type === 'node' && t.highway && id.has(e.id)) d.n[num(e.id)] = t.highway;
       else if (e.type === 'relation' && t.restriction && e.members) { const m = r => e.members.find(x => x.role === r); const f = m('from'), o = m('to'), v = m('via'); if (f && o && v && v.type === 'node' && id.has(v.ref)) d.rs.push([f.ref, o.ref, num(v.ref), t.restriction]); } }
-    if (d.w.length < 5) throw Error('vide'); if (id_ !== 'mc') await Coffre.put('rues' + NAN.v + NAN.z, d); return d;
+    if (d.w.length < 5) throw Error('vide'); if (els.ign) d.src = Date.now(); if (id_ !== 'mc') await Coffre.put('rues' + NAN.v + NAN.z, d); return d;
   })().catch(e => { ruesP = null; throw e; }));
 }
 let eauP = null;
@@ -46,7 +46,7 @@ function chargerEau() { // Loire, Erdre, Sèvre, bassins : contours fermés, dé
     const c = await Coffre.get('eau' + NAN.v + NAN.z); if (c) return c; const els = await overpass(`[out:json][timeout:90][bbox:${NAN.bb.join()}];/*eau*/(way[natural=water];rel[natural=water];way[waterway=riverbank];rel[waterway=riverbank];${NAN.id === 'pf' ? `way[natural=coastline](${[-0.03, -0.045, 0.03, 0.045].map((d, i) => (NAN.bb[i] + d).toFixed(4)).join()});` : ''});out geom;`, 100000), A = [], a = geoXZ(NAN.bb[2], NAN.bb[1]), b = geoXZ(NAN.bb[0], NAN.bb[3]);
     if (NAN.id === 'pf') { const L = els.filter(e => e.type === 'way' && e.tags?.natural === 'coastline').map(lignes); if (!L.length) throw Error('côte'); A.push(...oceans(L, a[0] - 3300, a[1] - 3200, b[0] + 3300, b[1] + 3200)); }
     for (const e of els) if (e.tags?.natural !== 'coastline' && !/^(wastewater|fountain|basin)$/.test(e.tags?.water || '')) for (const r of anneaux(e)) { const k = coupeRect(r, a[0], a[1], b[0], b[1]); if (k.length > 2 && Math.abs(aire(k)) > 60) A.push(k); }
-    await Coffre.put('eau' + NAN.v + NAN.z, A); return A;
+    if (!els.ign) await Coffre.put('eau' + NAN.v + NAN.z, A); return A;
   })().catch(() => { eauP = null; return []; }));
 }
 function anneaux(e) { // contours fermés d'un objet, en recollant les morceaux des grands ensembles
@@ -59,7 +59,7 @@ function coupeRect(P, x0, z0, x1, z1) { for (const [ax, lim, sg] of [[0, x0, 1],
 // ——— Du plan aux voies : intersections regroupées, ronds-points reconnus, sens uniques, priorités ———
 const CLS = { primary: 4, secondary: 3, tertiary: 2, unclassified: 1, residential: 1, living_street: 0, road: 1, service: 0 }, INTERDIT = /^(no|private|permit|agricultural|forestry|delivery|customers|official)$/;
 const roule = t => t.highway !== 'pedestrian' && !INTERDIT.test(t.motorcar || t.motor_vehicle || t.vehicle || t.access || '') && (NAN.id === 'mc' || !(t.tunnel && t.tunnel !== 'no' && t.tunnel !== 'building_passage')) && t.area !== 'yes';
-const etage = t => NAN.id !== 'mc' ? 0 : t.tunnel && !/^(no|building_passage)$/.test(t.tunnel) ? Math.min(-1, parseInt(t.layer, 10) || -1) : t.bridge && t.bridge !== 'no' ? Math.max(1, parseInt(t.layer, 10) || 1) : 0;
+const AVEC_RELIEF = /^(pf|nantes|bx|pa)$/, etage = t => AVEC_RELIEF.test(NAN.id) ? (t.bridge && t.bridge !== 'no' ? Math.max(1, parseInt(t.layer, 10) || 1) : 0) : NAN.id !== 'mc' ? 0 : t.tunnel && !/^(no|building_passage)$/.test(t.tunnel) ? Math.min(-1, parseInt(t.layer, 10) || -1) : t.bridge && t.bridge !== 'no' ? Math.max(1, parseInt(t.layer, 10) || 1) : 0;
 const vitesse = (t, c) => { const m = t.maxspeed || '', n = parseInt(m, 10); if (n >= 10) return Math.min(n, 90); if (/zone:?30/i.test(m)) return 30; if (/urban/i.test(m)) return 50; if (/living|walk/i.test(m)) return 20; return c === 0 ? 20 : c >= 3 ? 50 : 30; };
 const cap2 = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), long = P => { let s = 0; for (let i = 1; i < P.length; i++) s += dist(P[i], P[i - 1]); return s; };
 function adoucir(P) { // petits arrondis aux cassures, et des points assez rapprochés pour bien suivre la rue

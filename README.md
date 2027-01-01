@@ -88,6 +88,16 @@ Depuis la version 27, le terrain vient des mesures de l'IGN (`src/49f_vrai.js`, 
 
 `src/49g_cote.js` dessine la falaise, le platier, les plages, la lande d'ajoncs, les pins, les villas de la corniche, les pontons, les blockhaus et le sémaphore de la pointe Saint-Gildas. Le sémaphore et les villas sont modélisés d'après des descriptions écrites, pas relevés sur place. Rien ne vient de Google Maps ni de Google Earth : leurs conditions interdisent de copier ou de garder leurs images.
 
+### Version 28 : les quatre villes françaises sur le vrai terrain
+
+Réglé avec les vraies données de l'IGN, pas seulement avec de fausses réponses.
+
+- **Terrain** : grille large pour toute la ville (`releveVille`), puis grille de 3 m près de la voiture (`carreFin`, LiDAR HD). Chaque rue y est remise à plat d'un bord à l'autre. `nappeDouce` dessine le sol en maille régulière de 2,5 ou 5 m.
+- **Ponts** : les étages d'OpenStreetMap sont utilisés à Nantes, Bordeaux, Paris et Préfailles. `culees` demande l'altitude exacte de chaque bout de pont, `ponts` calcule la pente et le passage au-dessus des rues.
+- **Eau** : chaque fleuve ou bassin est à son niveau mesuré. À Préfailles, c'est le terrain réel qui plonge dans la mer (`MAREE`), avec les rochers découverts.
+- **Secours** : `49h_secours.js` remplace OpenStreetMap par la BD TOPO quand les serveurs de cartes sont saturés. Ces données sont gardées trois jours, puis redemandées.
+- Si les altitudes n'arrivent pas, la ville revient à plat et les ponts avec elle.
+
 ## Comptes, amis et conduite à plusieurs
 Le compte est celui du Cahier du CAP Électricien et des Jeux de société : même projet Supabase, même e-mail, même mot de passe.
 
