@@ -79,6 +79,15 @@ Bruit procédural, relief (normal maps), rugosité, occlusion ambiante, ciels HD
 
 `src/49d_prefailles.js` : le trait de côte d'OpenStreetMap devient un contour de mer fermé (`oceans()`), avec des rochers à la place des quais, les plages au pied et des pêcheries inventées, posées au hasard le long de la côte. La zone va de la pointe Saint-Gildas à Pornic.
 
+Depuis la version 27, le terrain vient des mesures de l'IGN (`src/49f_vrai.js`, licence ouverte), lues par le téléphone et gardées dans sa base locale :
+
+- **Altitudes** : couche RGE ALTI du service WMS raster, grille de 10 m, lissée (`releveVille`). Rues, maisons et terrain suivent la même surface. Si le service ne répond pas en 50 s, la ville reste à plat.
+- **Toits et arbres** : modèle de hauteur LiDAR HD, 1,5 m par point (`vueLaser`). Il donne la hauteur des murs, le faîte, le sens du toit, chaque arbre et chaque haie. Aussi utilisé à Nantes, Bordeaux et Paris avec l'image « Beau » ou « Ultra ».
+- **Couleur des toits** : moyenne de la photo aérienne sur chaque bâtiment.
+- Le sens des lignes de la grille (nord ou sud en premier) est deviné en comparant avec la mer ou les bâtiments.
+
+`src/49g_cote.js` dessine la falaise, le platier, les plages, la lande d'ajoncs, les pins, les villas de la corniche, les pontons, les blockhaus et le sémaphore de la pointe Saint-Gildas. Le sémaphore et les villas sont modélisés d'après des descriptions écrites, pas relevés sur place. Rien ne vient de Google Maps ni de Google Earth : leurs conditions interdisent de copier ou de garder leurs images.
+
 ## Comptes, amis et conduite à plusieurs
 Le compte est celui du Cahier du CAP Électricien et des Jeux de société : même projet Supabase, même e-mail, même mot de passe.
 

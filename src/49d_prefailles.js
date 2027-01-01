@@ -1,8 +1,11 @@
 // ─── Préfailles et la Côte de Jade : l'océan, la côte rocheuse, les plages et les pêcheries ───
 const LIEUX_PF = [
-  { id: 'p_marche', n: 'La place du Marché', c: [47.1288, -2.2191], r: 80, d: 'Le cœur de Préfailles. Les jours de marché, on roule au pas et on se gare un peu plus loin.' },
-  { id: 'p_plage', n: 'La Grande Plage', c: [47.1282, -2.2168], r: 90, d: 'Serviettes, vélos et enfants pressés : ils traversent en regardant la mer, pas toi.' },
-  { id: 'p_pointe', n: 'La pointe Saint-Gildas', c: [47.1336, -2.2458], r: 160, d: 'Le bout de la route, face à l\'océan. L\'été, le parking déborde : prends ton temps.' },
+  { id: 'p_marche', n: 'La place du Marché', c: [47.1288, -2.2191], r: 80, rue: /place du march|grande.?rue/i, d: 'Le cœur de Préfailles. Les jours de marché, on roule au pas et on se gare un peu plus loin.' },
+  { id: 'p_plage', n: 'La Grande Plage', c: [47.1282, -2.2168], r: 90, rue: /avenue de la plage|plage.*tabarly/i, bout: 1, d: 'Serviettes, vélos et enfants pressés : ils traversent en regardant la mer, pas toi.' },
+  { id: 'p_source', n: 'La corniche de la Source', c: [47.1262, -2.2140], r: 110, rue: /corniche de la source/i, d: 'Les Dames de la côte, ces villas de la Belle Époque, regardent la mer. La rue est étroite : serre à droite.' },
+  { id: 'p_meleu', n: 'Port-Meleu', c: [47.1240, -2.2060], r: 110, rue: /port.?meleu|port aux goths/i, bout: 1, d: 'Une crique entre deux pêcheries. On y descend doucement, des baigneurs traversent.' },
+  { id: 'p_roche', n: 'La corniche de la Roche Percée', c: [47.1305, -2.2290], r: 110, rue: /corniche de la roche/i, d: 'La route longe la falaise. Par vent d\'ouest, tiens bien ton volant.' },
+  { id: 'p_pointe', n: 'La pointe Saint-Gildas', c: [47.1336, -2.2458], r: 200, d: 'Le sémaphore blanc, la lande et l\'océan : le bout de la route. L\'été, le parking déborde : prends ton temps.' },
   { id: 'p_plaine', n: 'La Plaine-sur-Mer', c: [47.1379, -2.1908], r: 110, d: 'Un bourg à priorités à droite : ralentis à chaque rue.' },
   { id: 'p_gravette', n: 'Le port de la Gravette', c: [47.1562, -2.2125], r: 160, d: 'Remorques à bateaux et pêcheurs à pied : laisse-leur de la place pour manœuvrer.' },
   { id: 'p_giraud', n: 'Port-Giraud', c: [47.1570, -2.1943], r: 150, d: 'La petite route suit la côte. Croiser une voiture demande de serrer à droite.' },
@@ -11,7 +14,7 @@ const LIEUX_PF = [
   { id: 'p_noe', n: 'La Noëveillard', c: [47.1108, -2.1140], r: 160, d: 'Le grand port de plaisance et sa plage : ça tourne pour se garer, garde tes distances.' }
 ];
 LIEUX_V.pf = () => LIEUX_PF.map(poseLieu);
-PAGES_V.pf = { page: () => prefailles, n: 'Préfailles', col: '#9fd3e6', sous: 'Les vraies rues du bourg à la pointe Saint-Gildas, La Plaine-sur-Mer, Pornic, et l\'océan au bout de la route.', lx: 'Mes lieux de la Côte de Jade', loin: 'Tu es trop loin de Préfailles. Tape une adresse du coin.', de: 'La place du Marché', gare: 'Partir de la place du Marché', ex: '12 rue de…, ou un lieu', style: 'le style de la côte', fr: 1, mot: 'Attention aux vélos et aux familles qui vont à la plage.' };
+PAGES_V.pf = { page: () => prefailles, n: 'Préfailles', col: '#9fd3e6', sous: 'Les vraies rues, les vraies pentes, chaque toit et chaque arbre à sa place, du bourg à la pointe Saint-Gildas et à Pornic.', lx: 'Mes lieux de la Côte de Jade', loin: 'Tu es trop loin de Préfailles. Tape une adresse du coin.', de: 'La place du Marché', gare: 'Partir de la place du Marché', ex: '12 rue de…, ou un lieu', style: 'le style de la côte', fr: 1, mot: 'Attention aux vélos et aux familles qui vont à la plage.' };
 function prefailles() { pageVille('pf'); }
 
 // ——— L'océan : la carte ne donne que le trait de côte (terre à gauche, eau à droite). On en fait des contours fermés ———
