@@ -28,6 +28,17 @@ create table if not exists public.permis_amis (
 );
 create unique index if not exists permis_amis_paire on public.permis_amis (least(de, vers), greatest(de, vers));
 create index if not exists permis_amis_vers on public.permis_amis (vers);
+alter table public.permis_profils add column if not exists avatar jsonb not null default '{}'::jsonb check (length(avatar::text) < 200);
+create table if not exists public.permis_invitations (                  -- « viens rouler avec moi », valable deux heures
+  de uuid not null references public.permis_profils (id) on delete cascade,
+  vers uuid not null references public.permis_profils (id) on delete cascade,
+  ville text not null check (ville ~ '^[a-z]{2,10}$'),
+  cree timestamptz not null default now(),
+  primary key (de, vers), check (de <> vers)
+);
+create index if not exists permis_invitations_vers on public.permis_invitations (vers);
+alter table public.permis_invitations enable row level security;
+revoke all on public.permis_invitations from anon, authenticated;
 alter table public.permis_profils enable row level security;
 alter table public.permis_presence enable row level security;
 alter table public.permis_amis enable row level security;
@@ -43,7 +54,7 @@ $$;
 -- Mon profil et ma sauvegarde (null si je n'ai pas encore choisi de pseudo)
 create or replace function public.permis_moi() returns jsonb
 language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('id', p.id, 'pseudo', p.pseudo, 'code', p.code, 'voiture', p.voiture, 'visible', p.visible, 'data', p.data)
+  select jsonb_build_object('id', p.id, 'pseudo', p.pseudo, 'code', p.code, 'voiture', p.voiture, 'avatar', p.avatar, 'visible', p.visible, 'data', p.data)
   from public.permis_profils p where p.id = auth.uid();
 $$;
 
@@ -78,20 +89,45 @@ begin
   if moi is null then raise exception 'connexion'; end if;
   if not exists (select 1 from public.permis_profils p where p.id = moi) then return null; end if;
   insert into public.permis_presence (id, vu, ville, salle)
-    values (moi, case when p_la then now() else '2000-01-01'::timestamptz end, case when p_la then p_ville end, case when p_la and p_ville is not null then p_salle end)
+    values (moi, case when p_la then now() else now() - interval '80 seconds' end, case when p_la then p_ville end, case when p_la and p_ville is not null then p_salle end)
     on conflict (id) do update set vu = excluded.vu, ville = excluded.ville, salle = excluded.salle;
   return jsonb_build_object(
-    'amis', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'pseudo', p.pseudo, 'voiture', p.voiture, 'ligne', x.l,
+    'amis', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'pseudo', p.pseudo, 'voiture', p.voiture, 'avatar', p.avatar, 'ligne', x.l,
+        'vu', case when p.visible and q.vu > '2001-01-01' then extract(epoch from now() - q.vu)::int end, 'invite', exists (select 1 from public.permis_invitations i where i.de = moi and i.vers = p.id and i.cree > now() - interval '2 hours'),
         'ville', case when x.l then q.ville end, 'salle', case when x.l then q.salle end) order by x.l desc, lower(p.pseudo))
       from public.permis_amis f join public.permis_profils p on p.id = case when f.de = moi then f.vers else f.de end
       left join public.permis_presence q on q.id = p.id
       cross join lateral (select p.visible and coalesce(q.vu > now() - interval '75 seconds', false) as l) x
       where f.etat = 'ami' and moi in (f.de, f.vers)), '[]'),
-    'demandes', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'pseudo', p.pseudo) order by f.cree)
+    'demandes', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'pseudo', p.pseudo, 'avatar', p.avatar) order by f.cree)
       from public.permis_amis f join public.permis_profils p on p.id = f.de where f.vers = moi and f.etat = 'attente'), '[]'),
-    'envoyees', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'pseudo', p.pseudo) order by f.cree)
-      from public.permis_amis f join public.permis_profils p on p.id = f.vers where f.de = moi and f.etat in ('attente', 'refus')), '[]'));
+    'envoyees', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'pseudo', p.pseudo, 'avatar', p.avatar) order by f.cree)
+      from public.permis_amis f join public.permis_profils p on p.id = f.vers where f.de = moi and f.etat in ('attente', 'refus')), '[]'),
+    'invitations', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'pseudo', p.pseudo, 'avatar', p.avatar, 'ville', i.ville, 'cree', extract(epoch from i.cree)::bigint) order by i.cree desc)
+      from public.permis_invitations i join public.permis_profils p on p.id = i.de where i.vers = moi and i.cree > now() - interval '2 hours' and public.permis_sont_amis(moi, i.de)), '[]'));
 end $$;
+
+-- Mon avatar et ma voiture préférée
+create or replace function public.permis_fiche(p_avatar jsonb, p_voiture jsonb) returns void
+language sql security definer set search_path = '' as $$
+  update public.permis_profils set avatar = coalesce(p_avatar, '{}'), voiture = coalesce(p_voiture, '{}') where id = auth.uid();
+$$;
+
+-- Invite un ami à venir rouler dans une ville (ville vide : je retire mon invitation)
+create or replace function public.permis_appeler(p_vers uuid, p_ville text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare moi uuid := auth.uid();
+begin
+  if moi is null or not public.permis_sont_amis(moi, p_vers) then return false; end if;
+  if p_ville is null then delete from public.permis_invitations where de = moi and vers = p_vers; return true; end if;
+  insert into public.permis_invitations (de, vers, ville) values (moi, p_vers, p_ville) on conflict (de, vers) do update set ville = excluded.ville, cree = now();
+  return true;
+end $$;
+-- J'ai vu l'invitation : elle disparaît
+create or replace function public.permis_invitation_vue(p_de uuid) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.permis_invitations where de = p_de and vers = auth.uid();
+$$;
 
 -- Demande d'ami par code ou par pseudo exact : 'inconnu', 'moi', 'trop', 'deja', 'envoye' ou 'ami'
 create or replace function public.permis_inviter(p_qui text) returns jsonb
@@ -167,8 +203,8 @@ create policy "permis envoyer" on realtime.messages for insert to authenticated
 
 revoke all on function public.permis_sont_amis(uuid, uuid), public.permis_moi(), public.permis_profil(text, jsonb, boolean), public.permis_sauver(jsonb),
   public.permis_ping(boolean, text, uuid), public.permis_inviter(text), public.permis_repondre(uuid, boolean), public.permis_retirer(uuid),
-  public.permis_supprimer(), public.permis_canal(text) from public, anon, authenticated;
+  public.permis_supprimer(), public.permis_canal(text), public.permis_fiche(jsonb, jsonb), public.permis_appeler(uuid, text), public.permis_invitation_vue(uuid) from public, anon, authenticated;
 grant execute on function public.permis_moi(), public.permis_profil(text, jsonb, boolean), public.permis_sauver(jsonb),
   public.permis_ping(boolean, text, uuid), public.permis_inviter(text), public.permis_repondre(uuid, boolean), public.permis_retirer(uuid),
-  public.permis_supprimer(), public.permis_canal(text) to authenticated;
+  public.permis_supprimer(), public.permis_canal(text), public.permis_fiche(jsonb, jsonb), public.permis_appeler(uuid, text), public.permis_invitation_vue(uuid) to authenticated;
 notify pgrst, 'reload schema';

@@ -89,3 +89,9 @@ Le compte est celui du Cahier du CAP Électricien et des Jeux de société : mê
 - La circulation et les piétons sont propres à chaque téléphone. La Cavale reste un jeu seul.
 - L'offre gratuite de Supabase compte 2 millions de messages temps réel par mois, soit une soixantaine d'heures à deux.
 - Invitation : `https://kboucaul.github.io/Permis-B/?ami=CODE`.
+
+## Écran immersif et simulation libre
+- `src/45c_immersif.js` : la scène 3D occupe tout l'écran, commandes translucides, zones tactiles invisibles, caméra arrière avec inertie et vue libre à 360°, volant et rétroviseurs 3D. Le réglage « Écran » permet de revenir au tableau de bord.
+- Deux réglages indépendants, gardés entre les sessions : `S.set.ana` (analyse de conduite) et `S.set.regl` (règles enfreintes). Ils ne jouent qu'en conduite libre : les leçons et les examens notent toujours.
+- Manette : stick droit pour regarder autour, clic du stick gauche pour masquer l'affichage.
+- `VILLE_SEULE = false` dans `src/00_noyau.js` : cours, ateliers et code sont de retour.

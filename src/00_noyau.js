@@ -94,7 +94,7 @@ function stats() { const e = $('#stats'); if (e && VILLE_SEULE) e.innerHTML = `<
 
 // — Navigation —
 // true : l'appli ne montre que la conduite en ville. false : les cours, le code, les ateliers, les leçons et les examens reviennent, avec la progression
-let VILLE_SEULE = true;
+let VILLE_SEULE = false;
 let CUR = '', leave = null;
 function go(f, ...a) { if (leave) { const l = leave; leave = null; l(); } CUR = f.name; f(...a); window.scrollTo(0, 0); }
 const page = (html, c = '#ffcf1a') => { app().innerHTML = `<div class="wrap" style="--c:${c};--on:${onC(c)}">${html}</div>`; };
