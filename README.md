@@ -102,3 +102,10 @@ Le compte est celui du Cahier du CAP Électricien et des Jeux de société : mê
 - `src/49e_paris.js` : lieux, style haussmannien (six niveaux, pierre blonde, balcons filants aux 2e et 5e étages, toits de zinc) et dix-neuf monuments modélisés dans le code à leurs vraies dimensions, posés à leurs vraies coordonnées (à quelques mètres près).
 - La zone chargée d'emblée va du Trocadéro à la Bastille et de Montparnasse à Montmartre. Ailleurs dans Paris, l'appli charge six kilomètres autour de l'adresse tapée.
 - La ville est à plat : Montmartre ne monte pas. De loin, le Sacré-Cœur est remonté à sa hauteur réelle.
+
+## Image, physique et sons de la conduite libre
+- `src/45d_ressenti.js` : reflets de la vraie rue sur la carrosserie du joueur (un cube de six petites images redessinées face par face), surfaces sous les roues (bitume, pavés, herbe), caractère de chaque voiture, mesure de la fluidité.
+- Peinture vernie (reflet de soleil net, paillettes de métal), vitres en retrait sur les façades, feuillages au vent, chaussée mouillée plus sombre.
+- Météo « Temps changeant » : soleil, averse, route qui sèche ; l'adhérence suit (`CYCLE_T` dans `41b_paysage.js`).
+- Quatre niveaux d'image : Fluide, Équilibré, Beau, Ultra. « Automatique » baisse seul si l'appareil peine.
+- Pause, puis « Mesurer la fluidité » : moyenne et pire cas sur 15 secondes, sur l'appareil lui-même.
