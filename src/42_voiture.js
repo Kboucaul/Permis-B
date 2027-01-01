@@ -14,7 +14,7 @@ const VOLANT = { doux: { R: 125, e: 1.34, a: 6.6, Y: 0.64, c: 88, r: 11 }, norma
 class Car {
   steerMax(v = this.v) { const q = VOLANT[S.set.volant] || VOLANT.normal, u = Math.max(0.7, Math.abs(v)), a = Math.min(q.a * (u > 12 ? Math.pow(12 / u, 0.3) : 1), 9.4 * this.grip * this.A.g); return Math.min(36 * RAD, Math.atan(2.55 * Math.min(q.Y / u, a / (u * u)))); }
   steerWant() { const q = VOLANT[S.set.volant] || VOLANT.normal, w = clamp(this.wheel / q.R, -1, 1); return Math.sign(w) * Math.pow(Math.abs(w), q.e) * this.steerMax(); }
-  constructor(auto = true, k = 'citadine') { const A = this.A = AUTOS[k] || AUTOS.citadine; this.m = A.m; this.pitch = this.pv = this.lean = this.lv = 0; this.auto = auto || k === 'elec'; this.x = this.z = this.a = this.v = 0; this.thr = this.brk = this.clu = 0; this.hb = false; this.wheel = 0; this.gear = auto ? 1 : 0; this.sel = 'D'; this.rpm = 850; this.on = true; this.stalls = 0; this.slope = 0; this.grip = 1; this.steerAdd = 0; this.acc = 0; this.roll = 0; }
+  constructor(auto = true, k = 'citadine') { const A = this.A = { ...(AUTOS[k] || AUTOS.citadine), col: AUTOS[k] ? maCoul(k) : AUTOS.citadine.col }; this.m = A.m; this.pitch = this.pv = this.lean = this.lv = 0; this.auto = auto || k === 'elec'; this.x = this.z = this.a = this.v = 0; this.thr = this.brk = this.clu = 0; this.hb = false; this.wheel = 0; this.gear = auto ? 1 : 0; this.sel = 'D'; this.rpm = 850; this.on = true; this.stalls = 0; this.slope = 0; this.grip = 1; this.steerAdd = 0; this.acc = 0; this.roll = 0; }
   get kmh() { return Math.abs(this.v) * 3.6; }
   delta() { return (this.st || 0) + this.steerAdd; }
   start() { this.on = true; this.rpm = 850; }

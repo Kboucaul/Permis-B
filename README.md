@@ -85,6 +85,8 @@ Le compte est celui du Cahier du CAP Électricien et des Jeux de société : mê
 - `supabase/installation.sql` : trois tables `permis_…` sans accès direct, des fonctions qui vérifient qui demande quoi, et la règle du canal temps réel. Le fichier peut être rejoué sans risque.
 - `src/61_compte.js` : connexion, mot de passe oublié, sauvegarde des kilomètres. Les réglages et les adresses tapées restent sur l'appareil.
 - `src/62_amis.js` : code ami, demandes, liste des amis en ligne (signe de vie toutes les 30 secondes).
+- `src/61b_avatar.js` : avatar dessiné en SVG (neuf réglages), voiture préférée et sa couleur, vues par les amis.
+- Invitations à rouler : valables deux heures, affichées dans l'appli ouverte (pas de notification quand elle est fermée).
 - `src/63_ensemble.js` : rouler ensemble. Canal privé « permis-<compte de l'hôte> », ouvert à l'hôte et à ses amis seulement. Chaque téléphone envoie sa voiture quand sa trajectoire s'écarte de ce que l'autre peut deviner (environ 2 messages par seconde en ville), et rien du tout quand il est seul. Quatre voitures au plus.
 - La circulation et les piétons sont propres à chaque téléphone. La Cavale reste un jeu seul.
 - L'offre gratuite de Supabase compte 2 millions de messages temps réel par mois, soit une soixantaine d'heures à deux.
