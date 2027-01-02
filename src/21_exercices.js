@@ -88,8 +88,8 @@ function renderEx(el, e, done) {
     $('#rz', el).onclick = () => { put.fill(null); cur = 0; dr(); }; $('#val', el).onclick = () => { let ok = true; $$('.bucket .chip', el).forEach(c => { const i = +c.dataset.i, g = L[i].c === put[i]; ok = ok && g; c.classList.add(g ? 'ok' : 'ko'); }); fin(ok); };
   }
   if (e.k === 'N') {
-    body(`<form class="numrow"><input id="num" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span class="u">${esc(e.u)}</span><button class="btn y">Valider</button></form>`);
-    $('form', el).onsubmit = ev => { ev.preventDefault(); const s = $('#num', el).value.trim(); if (s === '') return; const v = parseFloat(s.replace(',', '.').replace(/\s/g, '')); fin(Math.abs(v - e.a) <= Math.max(0.05, Math.abs(e.a) * 0.02)); };
+    body(`<form class="numrow"><input id="num" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span class="u">${esc(e.u)}</span><button class="btn y">Valider</button></form>`); moinsPose(el);
+    $('form', el).onsubmit = ev => { ev.preventDefault(); const s = $('#num', el).value.trim(); if (s === '' || s === '-') return; const v = parseFloat(s.replace(',', '.').replace(/\s/g, '')); fin(Math.abs(v - e.a) <= Math.max(0.05, Math.abs(e.a) * 0.02)); };
   }
 }
 // Une série : liste d'exercices, puis bilan

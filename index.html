@@ -1608,6 +1608,11 @@ h1,h2,h3,h4,.hand{font-weight:700;letter-spacing:-.02em;line-height:1.12}
   }
 }
 
+/* ---------- la touche +/− ---------- */
+.pm{display:flex;flex:1 1 auto;gap:8px;align-items:stretch;min-width:0;max-width:100%}.pm input{flex:1 1 0;width:0;min-width:0}
+.pm-b{flex:none;min-width:58px;min-height:44px;padding:0 10px;border:0;border-radius:16px;background:light-dark(#e3e8f5,#24305a);color:var(--ink);font:800 19px Nunito,sans-serif;cursor:pointer;touch-action:manipulation}
+.pm-b:active{background:#ffcf1a;color:#14204a}.pm-b:disabled{opacity:.4}
+
 </style>
 </head>
 <body>
@@ -3197,8 +3202,8 @@ function renderEx(el, e, done) {
     $('#rz', el).onclick = () => { put.fill(null); cur = 0; dr(); }; $('#val', el).onclick = () => { let ok = true; $$('.bucket .chip', el).forEach(c => { const i = +c.dataset.i, g = L[i].c === put[i]; ok = ok && g; c.classList.add(g ? 'ok' : 'ko'); }); fin(ok); };
   }
   if (e.k === 'N') {
-    body(`<form class="numrow"><input id="num" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span class="u">${esc(e.u)}</span><button class="btn y">Valider</button></form>`);
-    $('form', el).onsubmit = ev => { ev.preventDefault(); const s = $('#num', el).value.trim(); if (s === '') return; const v = parseFloat(s.replace(',', '.').replace(/\s/g, '')); fin(Math.abs(v - e.a) <= Math.max(0.05, Math.abs(e.a) * 0.02)); };
+    body(`<form class="numrow"><input id="num" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"><span class="u">${esc(e.u)}</span><button class="btn y">Valider</button></form>`); moinsPose(el);
+    $('form', el).onsubmit = ev => { ev.preventDefault(); const s = $('#num', el).value.trim(); if (s === '' || s === '-') return; const v = parseFloat(s.replace(',', '.').replace(/\s/g, '')); fin(Math.abs(v - e.a) <= Math.max(0.05, Math.abs(e.a) * 0.02)); };
   }
 }
 // Une série : liste d'exercices, puis bilan
@@ -3221,6 +3226,43 @@ const exOk = e => (S.ex[e.id]?.b || 0) >= 2, modPct = m => m.ex.reduce((s, e) =>
 const totPct = () => MODS.reduce((s, m) => s + modPct(m), 0) / MODS.length;
 const errs = () => [...EX.values()].filter(e => S.ex[e.id] && S.ex[e.id].b === 0);
 function daily() { const now = Date.now(), due = shuf([...EX.values()].filter(e => S.ex[e.id] && S.ex[e.id].d <= now)).slice(0, 7), seen = MODS.filter(m => modPct(m) < 1), neu = []; for (const m of seen) { for (const e of m.ex) if (!S.ex[e.id] && neu.length < 12 - due.length - 3) neu.push(e); if (neu.length >= 12 - due.length - 3) break; } return shuf([...due, ...neu, qPan(), qPrio(2), gCalc()]); }
+
+//
+// La touche +/− à côté de chaque case à nombre. Le même que dans les autres cahiers.
+//
+// Le pavé numérique de l'iPhone n'a pas de signe moins. La touche est toujours là, même quand la réponse est positive :
+// elle ne souffle donc rien. Posée par renderEx (21). data-pos sur une case : jamais négatif (un devis, un code).
+function moinsPose(racine) {
+  const L = racine.matches && racine.matches('input[inputmode="decimal"]') ? [racine] : racine.querySelectorAll ? racine.querySelectorAll('input[inputmode="decimal"]') : [];
+  for (const e of L) {
+    if (e.dataset.pm || e.dataset.pos !== undefined || e.readOnly) continue;
+    e.dataset.pm = 1;
+    const b = document.createElement('button'),
+      w = document.createElement('span');
+    b.type = 'button';
+    b.className = 'pm-b';
+    b.textContent = '+/−';
+    b.setAttribute('aria-label', 'Changer de signe');
+    w.className = 'pm';
+    const actif = document.activeElement === e;
+    e.replaceWith(w);
+    w.append(b, e);
+    if (actif) e.focus({ preventScroll: true });
+    b.disabled = e.disabled;
+    b.onpointerdown = z => z.preventDefault(); // le clavier reste ouvert
+    b.onclick = z => {
+      z.preventDefault();
+      z.stopPropagation();
+      if (e.disabled) return;
+      const v = e.value.trim();
+      e.value = /^[-−]/.test(v) ? v.slice(1) : '-' + v;
+      if (e.type === 'number' && !v) e.type = 'text';
+      if (e.type === 'number' && !e.value) ((e.type = 'text'), (e.value = '-' + v));
+      e.focus({ preventScroll: true });
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+  }
+}
 
 // ─── Banque « comme à l'examen » : questions originales écrites sur les dix thèmes officiels (les vraies questions de l'examen ne sont pas publiques) ───
 const THEMES = { L: ['Circulation routière', 'prio', '#2457c5'], C: ['Le conducteur', 'conducteur', '#e2622a'], R: ['La route', 'autoroute', '#16779c'], U: ['Les autres usagers', 'usagers', '#0f8f83'], D: ['Réglementation générale', 'permis', '#7a4fc9'], A: ['Premiers secours', 'secours', '#d5202a'], P: ['Prendre et quitter son véhicule', 'poste', '#5b7a2a'], M: ['Mécanique et équipements', 'voiture', '#8a5a2b'], S: ['Sécurité des passagers', 'poste', '#b02a6b'], E: ['Environnement', 'voiture', '#1f8a4c'] };
