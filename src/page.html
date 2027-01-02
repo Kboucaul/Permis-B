@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cahier de l'apprentissage · Permis B</title>
-<meta name="claude:search" content="Cahier interactif en français pour apprendre le code de la route et la conduite du permis B. On lit des cours courts, on fait des exercices corrigés, on conduit dans une ville en 3D avec un moniteur, on part en balade libre au bord d'un lac en choisissant sa voiture, la lumière et la radio, on s'entraîne aux manœuvres, à l'embrayage et aux priorités, et on passe des examens blancs. Papier de cahier quadrillé, marge rouge, jaune surligneur. Simulateur de conduite, application auto-école, serious game.">
+<title>Cahier permis · Code et conduite</title>
+<meta name="claude:search" content="Cahier interactif en français pour apprendre le code de la route et la conduite du permis B. On lit des cours courts, on fait des exercices corrigés, on conduit dans une ville en 3D avec un moniteur, on part en balade libre au bord d'un lac en choisissant sa voiture, la lumière et la radio, on s'entraîne aux manœuvres, à l'embrayage et aux priorités, et on passe des examens blancs. Simulateur de conduite, application auto-école, serious game.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,15 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#1d2b4f" stroke-width="2.6"/><circle cx="12" cy="12" r="2.6" fill="#1d2b4f"/><path d="M3.5 10.500l6.5 1M20.5 10.500l-6.5 1M12 14.500V21" stroke="#1d2b4f" stroke-width="2.6"/></svg></b></button><div class="stats" id="stats"></div></div></header>
+<div id="intro" aria-hidden="true"><div class="bk"><div class="bk-in">
+<div class="bk-r"><div class="bk-lines"></div><b>Cahier permis</b><i>Code et conduite</i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M3.5 10.5l6.5 1M20.5 10.5l-6.5 1M12 14.5V21" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></div>
+<div class="bk-p" style="--d:4"><div class="f"><div class="bk-lines"></div><em>Les panneaux</em><svg viewBox="0 0 120 60"><path d="M34 8l22 40H12z" fill="#fff" stroke="#d5202a" stroke-width="5" stroke-linejoin="round"/><circle cx="86" cy="30" r="20" fill="#fff" stroke="#d5202a" stroke-width="5"/><path d="M78 24v12M86 24h8v12h-8z" stroke="#14204a" stroke-width="3" fill="none"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-p" style="--d:3"><div class="f"><div class="bk-lines"></div><em>Distance d’arrêt</em><svg viewBox="0 0 120 60"><path d="M6 44h108" stroke="#14204a" stroke-width="3"/><rect x="8" y="26" width="26" height="14" rx="5" fill="#d8443f"/><path d="M38 52h26" stroke="#ffb02e" stroke-width="5"/><path d="M64 52h44" stroke="#35a05c" stroke-width="5"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-p" style="--d:2"><div class="f"><div class="bk-lines"></div><em>Le créneau</em><svg viewBox="0 0 120 60"><rect x="8" y="34" width="30" height="16" rx="5" fill="#2f6db5"/><rect x="82" y="34" width="30" height="16" rx="5" fill="#2f6db5"/><rect x="46" y="20" width="30" height="16" rx="5" fill="#d8443f" transform="rotate(24 61 28)"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-p" style="--d:1"><div class="f"><div class="bk-lines"></div><em>Mes trajets</em><svg viewBox="0 0 120 60"><path d="M10 48c20-30 40 10 60-18s30-8 40-14" fill="none" stroke="#1f8a4c" stroke-width="3"/></svg></div><div class="b"><div class="bk-lines"></div></div></div>
+<div class="bk-c"><div class="f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M3.5 10.5l6.5 1M20.5 10.5l-6.5 1M12 14.5V21" stroke="currentColor" stroke-width="2.4" fill="none"/></svg><b>Cahier permis</b><i>Code et conduite</i></div><div class="b"></div></div>
+</div></div></div>
+<header class="top"><div class="wrap"><button class="logo" id="logo" aria-label="Accueil"><b><!--LOGO--></b></button><div class="stats" id="stats"></div></div></header>
 <main id="app"></main>
 <script>
 /*JS*/

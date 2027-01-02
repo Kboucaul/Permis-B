@@ -2,7 +2,7 @@
 const curseur = (id, t, min, max, v, u, pas = 1) => `<label class="cur" for="${id}"><span>${t}</span><b id="${id}v">${fr(v, pas < 1 ? 1 : 0)} ${u}</b><input type="range" id="${id}" min="${min}" max="${max}" step="${pas}" value="${v}"></label>`;
 const lieCur = (id, u, f, d = 0) => { const e = $('#' + id); e.oninput = () => { $('#' + id + 'v').textContent = `${fr(+e.value, d)} ${u}`; f(+e.value); }; return () => +e.value; };
 const vuLab = (k, v = 1) => { if (!S.lab[k]) xp(10); S.lab[k] = Math.max(S.lab[k] || 0, v); save(true); };
-const pageAt = (t, p, h, col) => { page(`${bkBtn('Ateliers')}${head(t, p)}${h}`, col); back(ateliers); };
+const pageAt = (t, p, h, col) => { page(`${bkBtn('Labos')}${head(t, p)}${h}`, col); back(ateliers); };
 
 // ——— 1. Chasse aux dangers, dans la vraie 3D ———
 const RISQ = {

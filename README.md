@@ -1,6 +1,12 @@
-# Cahier de l'apprentissage · Permis B
+# Cahier permis
 
-Le code de la route et la conduite : 21 cours, exercices corrigés, examen blanc en situation (40 scènes 3D), code en voiture, 19 ateliers, simulateur de conduite 3D, conduite dans les vraies rues de Nantes et programme contre la peur de conduire.
+Le code de la route et la conduite, en trois espaces :
+
+- **Le code** (la théorie) : 14 cours, 14 labos, exercices, code en voiture et examen blanc en situation (40 scènes 3D).
+- **La conduite** (la pratique) : 15 leçons au simulateur 3D, 7 cours, 15 labos, examen pratique blanc et programme contre la peur de conduire.
+- **Conduite libre** : Paris, Nantes, Bordeaux, Bruxelles, Préfailles, Monaco et Valbourg, seul ou avec ses amis.
+
+L'écran ouvert est `S.tab` (`acc`, `code`, `cond`, `libre`) ; les pages sont dans `src/60_application.js`. Les labos sont rangés par espace dans `LABS` et reliés aux cours par `LAB_M` (`src/57_labos_conduite.js`). L'icône et le logo viennent de `outils/logo.svg`.
 
 Carte de Nantes : © les contributeurs d'OpenStreetMap, licence ODbL. Les rues et les immeubles sont téléchargés par le téléphone depuis l'API Overpass, puis gardés en mémoire.
 
@@ -23,7 +29,7 @@ Une ligne dans le champ `ex` d'un module (`src/10_`, `11_` ou `12_`), par exempl
 La progression est gardée sur l'appareil. « Ma sauvegarde » donne un code pour changer de téléphone.
 
 Le Code de la route et l'enseignant de la conduite font foi.
-Moteur 3D : three.js r128 (licence MIT). Polices : Nunito et Patrick Hand (licence OFL).
+Moteur 3D : three.js r128 (licence MIT). Polices : Nunito et Bricolage Grotesque (licence OFL).
 
 ## Sources du réalisme
 
