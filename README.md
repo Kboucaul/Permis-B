@@ -98,6 +98,14 @@ Réglé avec les vraies données de l'IGN, pas seulement avec de fausses répons
 - **Secours** : `49h_secours.js` remplace OpenStreetMap par la BD TOPO quand les serveurs de cartes sont saturés. Ces données sont gardées trois jours, puis redemandées.
 - Si les altitudes n'arrivent pas, la ville revient à plat et les ponts avec elle.
 
+### Version 30 : corps, véhicules, arbres et matières
+
+- **Personnages** (`41f_corps.js`) : corps, vêtements, cheveux et sacs calculés (`tirage`, `corpsGeo`), tendus sur un squelette de 17 os (`OS`). `PedMesh.anime` règle la marche sur la vitesse réelle, tourne la tête vers la voiture, gère course, chute et téléphone. Deux finesses selon la distance.
+- **Véhicules** (`41g_rouages.js`) : vélos et motos avec pilote qui pédale et se penche (`deuxRoues`), suspensions roue par roue (`suspensions`), conducteur assis (`auVolant`), mains et bras sur le volant 3D (`mainsVolant`).
+- **Arbres** (`41h_arbres.js`) : tronc, branches et rameaux calculés près de la voiture (`Foret`), images croisées au loin ; le nombre dépend du niveau d'image.
+- **Matières physiques** (`41i_matieres_pbr.js`) : carrosserie à deux couches (`laque`), métal, verre, crépi (`murMat`). `PIECE_GL` dessine une pièce en volume derrière chaque vitre ; la nuit, les fenêtres, vitrines, bus et feux émettent leur lumière.
+- **Sol provisoire** : une nappe grise remplace l'îlot qui n'est pas encore construit.
+
 ## Comptes, amis et conduite à plusieurs
 Le compte est celui du Cahier du CAP Électricien et des Jeux de société : même projet Supabase, même e-mail, même mot de passe.
 
