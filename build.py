@@ -10,8 +10,8 @@ polices = """@font-face{font-family:Nunito;font-weight:200 1000;font-display:swa
 """
 t = open('src/page.html', encoding='utf8').read()
 t = re.sub(r'<link rel="preconnect".*?rel="stylesheet">', """<meta name="description" content="Cahier du permis B : cours du code de la route, exercices corrigés, ateliers pratiques et simulateur de conduite en 3D.">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Cahier permis">
 <meta name="apple-mobile-web-app-capable" content="yes">
