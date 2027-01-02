@@ -111,6 +111,7 @@ Réglé avec les vraies données de l'IGN, pas seulement avec de fausses répons
 - **Arbres** (`41h_arbres.js`) : tronc, branches et rameaux calculés près de la voiture (`Foret`), images croisées au loin ; le nombre dépend du niveau d'image.
 - **Matières physiques** (`41i_matieres_pbr.js`) : carrosserie à deux couches (`laque`), métal, verre, crépi (`murMat`). `PIECE_GL` dessine une pièce en volume derrière chaque vitre ; la nuit, les fenêtres, vitrines, bus et feux émettent leur lumière.
 - **Niveaux de performance** (`PERF` dans `41e_rendu.js`) : Bas, Moyen, Élevé, Max règlent pixels, ombres, portée de vue, passants, circulation, arbres en volume, rétroviseurs et pièces derrière les vitres. `Sim.niveau(n)` change en roulant.
+- **Sans à-coups** : `dessineG` est un générateur, `W.suivre` le fait avancer quelques millisecondes par image et `W.devoile` montre les pièces deux par deux ; `souffle()` découpe les longs calculs de données ; `Sim.chauffe` prépare toutes les matières au chargement ; la mini-carte garde son fond (`fondCarte`). Mesure : chronomètre de chaque étape sur 30 s de conduite.
 - **Sol provisoire** : une nappe grise remplace l'îlot qui n'est pas encore construit.
 
 ## Comptes, amis et conduite à plusieurs

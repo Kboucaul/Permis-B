@@ -16,6 +16,7 @@ const Coffre = { // petit coffre sur le téléphone ; si le navigateur le refuse
   async put(k, v) { const d = await this.open(); if (!d) return void this.m.set(k, v); return new Promise(ok => { try { const t = d.transaction('k', 'readwrite'); t.objectStore('k').put(v, k); t.oncomplete = () => ok(); t.onerror = t.onabort = () => { this.m.set(k, v); ok(); }; } catch { this.m.set(k, v); ok(); } }); }
 };
 let ovN = 0, ovKo = 0; const dodo = ms => new Promise(r => setTimeout(r, ms));
+let SFL = 0; const souffle = () => performance.now() - SFL < 5 ? null : new Promise(r => setTimeout(() => { SFL = performance.now(); r(); }, 3)); // dans un long calcul : rend la main à l'image toutes les 5 ms
 async function overpass(q, ms = 70000, essais = 5) { if (NAN.id === 'mc') return mcRepond(q); // serveurs publics et gratuits : on demande peu, on attend quand ils sont chargés, on change si l'un tombe
   let err; const SEC = NAN.id !== 'br' && /\/\*(rues|eau|carre)\*\//.test(q); if (SEC && ovKo > 2 && ovKo++ % 15) try { return await secoursIGN(q); } catch (e) { err = e; } for (let i = 0; i < (SEC ? Math.min(essais, 3) : essais); i++) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), SEC ? Math.min(ms, 45000) : ms);
