@@ -36,7 +36,7 @@ function drawMano(cv, m, car, opt = {}) {
   if (car) C(car.x, car.y, car.a, '#d8343c', car.w, 1);
 }
 function manoeuvres(retour = ateliers) {
-  page(`${bkBtn('Ateliers')}${head('Atelier manœuvres', 'Vu du dessus, au pas. Regarde la démo, puis essaie.')}<h2 class="sec">Choisis ta manœuvre</h2><div class="mlist">${MANO.map((m, i) => `<button class="mis ${S.lab['m_' + m.id] ? 'done' : ''}" style="--c:#8fb4f0" data-i="${i}"><span class="n">${i + 1}</span><span><b>${esc(m.t)}</b><small>${['', 'Facile', 'Moyen', 'Exigeant'][m.lv]}</small></span>${starsH(S.lab['m_' + m.id] || 0)}</button>`).join('')}</div>`, '#8fb4f0'); back(retour); $$('.mis').forEach(b => b.onclick = () => go(manoPlay, +b.dataset.i));
+  page(`${bkBtn('Labos')}${head('Atelier manœuvres', 'Vu du dessus, au pas. Regarde la démo, puis essaie.')}<h2 class="sec">Choisis ta manœuvre</h2><div class="mlist">${MANO.map((m, i) => `<button class="mis ${S.lab['m_' + m.id] ? 'done' : ''}" style="--c:#8fb4f0" data-i="${i}"><span class="n">${i + 1}</span><span><b>${esc(m.t)}</b><small>${['', 'Facile', 'Moyen', 'Exigeant'][m.lv]}</small></span>${starsH(S.lab['m_' + m.id] || 0)}</button>`).join('')}</div>`, '#8fb4f0'); back(retour); $$('.mis').forEach(b => b.onclick = () => go(manoPlay, +b.dataset.i));
 }
 function manoPlay(i) {
   const m = MANO[i]; let car = new MCar(m.st), want = 0, hits = 0, guide = i < 3, demo = null, over = false, dir = -1, moves = 0, lastDir = 0, raf, last = performance.now(), still = 0;

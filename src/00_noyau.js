@@ -1,5 +1,6 @@
 // ─── Noyau : icônes, raccourcis, état de l'élève, sauvegarde ───
 const IC = {
+  house:'<path d="M3 11l9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>',
   pad:'<path d="M7 7h10a5 5 0 0 1 5 5.5c0 3-1 5.5-3 5.5-1.7 0-2.5-2.5-4-2.5H9c-1.5 0-2.3 2.5-4 2.5-2 0-3-2.5-3-5.5A5 5 0 0 1 7 7zM7.5 10v4M5.5 12h4M15.5 11v.01M18 13v.01"/>',
   pin:'<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
   book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/>',
@@ -51,7 +52,7 @@ function toast(t) { $('.toast')?.remove(); const d = document.createElement('div
 
 // — État unique de l'élève : chaque clé a une valeur par défaut —
 const KEY = 'cahier-permis-v1';
-const S0 = () => ({ t: 0, xp: 0, days: {}, ex: {}, mis: {}, lab: {}, code: [], prat: [], peur: [], pan: {}, cards: {}, tab: 'cours', resume: null, set: { boite: 'auto', aide: 0, trafic: 1, meteo: 'jour', voix: false, son: true, vue: 0, radio: 1, volant: 'normal', prise: 'pouce', ombres: true, tilt: false, bal: { auto: 'citadine', par: 'libre', meteo: 'soir', trafic: 1, imp: 1, co: 'calme' } } });
+const S0 = () => ({ t: 0, xp: 0, days: {}, ex: {}, mis: {}, lab: {}, code: [], prat: [], peur: [], pan: {}, cards: {}, tab: 'acc', resume: null, set: { boite: 'auto', aide: 0, trafic: 1, meteo: 'jour', voix: false, son: true, vue: 0, radio: 1, volant: 'normal', prise: 'pouce', ombres: true, tilt: false, bal: { auto: 'citadine', par: 'libre', meteo: 'soir', trafic: 1, imp: 1, co: 'calme' } } });
 let S = S0();
 const norm = o => { const d = S0(); o = o && typeof o === 'object' ? o : {}; const r = { ...d, ...o, set: { ...d.set, ...(o.set || {}) } }; if (!r.set.v14) { r.set.v14 = 1; r.set.prise = r.set.tilt ? 'incline' : 'pouce'; r.set.volant = 'normal'; } if (!r.set.v13) { r.set.v13 = 1; r.set.aide = 0; } r.set.bal = { ...d.set.bal, ...(r.set.bal || {}) }; for (const k of ['days', 'ex', 'mis', 'lab', 'pan', 'cards']) if (!r[k] || typeof r[k] !== 'object') r[k] = {}; for (const k of ['code', 'prat', 'peur']) if (!Array.isArray(r[k])) r[k] = []; return r; };
 try { S = norm(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch { /* stockage indisponible : on garde l'état en mémoire */ }
@@ -99,7 +100,7 @@ let CUR = '', leave = null;
 function go(f, ...a) { if (leave) { const l = leave; leave = null; l(); } CUR = f.name; f(...a); window.scrollTo(0, 0); }
 const page = (html, c = '#ffcf1a') => { app().innerHTML = `<div class="wrap" style="--c:${c};--on:${onC(c)}">${html}</div>`; };
 const back = (f = home, t = 'Accueil') => { const b = $('#bk'); if (b) b.onclick = () => go(f); return t; };
-const bkBtn = (t = 'Accueil') => `<button class="back" id="bk">${ic('back')} ${t}</button>`;
+const bkBtn = (t = { code: 'Le code', cond: 'La conduite', libre: 'Conduite libre' }[S.tab] || 'Accueil') => `<button class="back" id="bk">${ic('back')} ${t}</button>`;
 const head = (t, p, tag) => `<header class="mhead">${tag ? `<span class="tag" style="background:#fff5;color:inherit">${tag}</span>` : ''}<h2>${t}</h2>${p ? `<p style="margin:6px 0 0;font-weight:700">${p}</p>` : ''}</header>`;
 const starsH = n => `<span class="stars" aria-label="${n} étoiles sur 3">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" fill="${i <= n ? '#ffb800' : 'none'}" stroke="${i <= n ? '#1d2b4f' : 'currentColor'}" stroke-width="1.5">${IC.star}</svg>`).join('')}</span>`;
 // Un ennui ne doit jamais arrêter la partie : on le note dans le téléphone, et on continue

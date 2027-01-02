@@ -3,7 +3,7 @@
 .cover{background:#ffcf1a;padding-bottom:0}
 .cover .scene{display:block;width:calc(100% + 40px);margin:16px -20px 0;height:auto}
 .fb .corr{display:block;color:var(--ink);font-weight:700;margin-top:4px}
-.fb .fbh{display:block;font-family:'Patrick Hand',system-ui,sans-serif;font-size:24px;line-height:1.1;margin-bottom:2px}
+.fb .fbh{display:block;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:24px;line-height:1.1;margin-bottom:2px}
 .fb .course{display:block;margin-top:10px;padding:9px 11px;border-radius:9px;background:var(--paper2);color:var(--ink);font-weight:600;font-size:15px}
 .fb .course small{display:block;color:var(--ink2);font-weight:800;font-size:13px}
 .cours.solo{margin-top:14px}
@@ -26,7 +26,7 @@
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .mlist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .mis{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;background:var(--paper2);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--c,var(--volt));min-height:70px}
-.mis .n{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c,var(--volt));color:#1d2b4f;font:400 25px 'Patrick Hand',cursive}
+.mis .n{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c,var(--volt));color:#1d2b4f;font:700 25px 'Bricolage Grotesque',sans-serif}
 .mis b{display:block;line-height:1.25}.mis small{color:var(--ink2);font-weight:700;display:block;font-size:13px;line-height:1.35}
 .mis.done .n{background:var(--ok);color:#fff}
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:2px solid var(--line2);border-radius:13px;background:var(--paper2)}
@@ -35,7 +35,7 @@
 .set{display:grid;gap:12px;margin:12px 0}.set>div>span{display:block;font-weight:800;font-size:14px;color:var(--ink2);margin-bottom:4px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .kpis div{padding:10px 8px;border:2px solid var(--line2);border-radius:12px;background:var(--paper2);text-align:center;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.25}
-.kpis b{display:block;font:400 28px/1.1 'Patrick Hand',cursive;color:var(--ink)}
+.kpis b{display:block;font:700 28px/1.1 'Bricolage Grotesque',sans-serif;color:var(--ink)}
 input[type=range]{width:100%;height:44px;accent-color:#e0a800;margin:0}
 textarea,input[type=search],input[type=text]{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--ink);background:var(--paper2);color:var(--ink);font:inherit;font-size:16px}
 .timer{height:12px;border-radius:99px;border:2px solid var(--ink);overflow:hidden;background:var(--paper)}
@@ -52,10 +52,10 @@ textarea,input[type=search],input[type=text]{width:100%;min-height:48px;padding:
 .dlg h2{font-size:30px}.dlg p{margin:8px 0}
 .flip{min-height:220px;display:grid;place-items:center;text-align:center;width:100%;font-size:20px;font-weight:800}
 .flip small{display:block;color:var(--ink2);font-size:14px;margin-top:12px}
-.breath{width:210px;height:210px;margin:18px auto;display:grid;place-items:center;border-radius:50%;background:#7fc4e8;border:3px solid #1d2b4f;color:#1d2b4f;font:400 26px 'Patrick Hand',cursive;text-align:center}
+.breath{width:210px;height:210px;margin:18px auto;display:grid;place-items:center;border-radius:50%;background:#7fc4e8;border:3px solid #1d2b4f;color:#1d2b4f;font:700 26px 'Bricolage Grotesque',sans-serif;text-align:center}
 .step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px;border:2px solid var(--line2);border-radius:14px;background:var(--paper2);margin:0 0 10px}
 .step.now{border-color:var(--ink);box-shadow:4px 4px 0 #7fc4e8}
-.step .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);font:400 24px 'Patrick Hand',cursive}
+.step .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);font:700 24px 'Bricolage Grotesque',sans-serif}
 .step.ok .n{background:var(--ok);border-color:var(--ok);color:#fff}
 .step p{margin:4px 0 8px}.step b{font-size:17px}
 .err{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1.5px solid var(--line2)}
