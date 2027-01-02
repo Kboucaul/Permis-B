@@ -110,6 +110,7 @@ Réglé avec les vraies données de l'IGN, pas seulement avec de fausses répons
 - **Véhicules** (`41g_rouages.js`) : vélos et motos avec pilote qui pédale et se penche (`deuxRoues`), suspensions roue par roue (`suspensions`), conducteur assis (`auVolant`), mains et bras sur le volant 3D (`mainsVolant`).
 - **Arbres** (`41h_arbres.js`) : tronc, branches et rameaux calculés près de la voiture (`Foret`), images croisées au loin ; le nombre dépend du niveau d'image.
 - **Matières physiques** (`41i_matieres_pbr.js`) : carrosserie à deux couches (`laque`), métal, verre, crépi (`murMat`). `PIECE_GL` dessine une pièce en volume derrière chaque vitre ; la nuit, les fenêtres, vitrines, bus et feux émettent leur lumière.
+- **Niveaux de performance** (`PERF` dans `41e_rendu.js`) : Bas, Moyen, Élevé, Max règlent pixels, ombres, portée de vue, passants, circulation, arbres en volume, rétroviseurs et pièces derrière les vitres. `Sim.niveau(n)` change en roulant.
 - **Sol provisoire** : une nappe grise remplace l'îlot qui n'est pas encore construit.
 
 ## Comptes, amis et conduite à plusieurs

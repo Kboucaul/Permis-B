@@ -1,9 +1,17 @@
 // ─── Moteur d'image : bruit procédural, relief, rugosité, ombres douces, occlusion, lumière volumétrique, reflets plans, flou de mouvement, étalonnage ───
 // Niveau 0 : rendu direct (le plus léger) · 1 : occlusion, lumière volumétrique, étalonnage · 2 : tout
 const qualite = o => { const r = S.set.rendu || 'auto'; if (r === 'leger') return 0; if (r === 'normal') return 1; if (r === 'beau') return 2; if (r === 'ultra') return 3; const n = S.set.rq ?? 2; return o && o.monde === 'nantes' && decorN() === 'mini' ? Math.min(n, 1) : n; };
+// Ce que coûte chaque niveau : pixels dessinés, ombres, portée de vue, passants, circulation, arbres en volume, rétroviseurs, pièces derrière les vitres
+const PERF = [
+  { n: 'Bas', px: 4e5, pr: 1.25, om: 1024, loin: 230, pas: 9, traf: 0.6, arb: [10, 18], ret: 3, pie: 0 },
+  { n: 'Moyen', px: 7e5, pr: 1.6, om: 1024, loin: 320, pas: 16, traf: 0.85, arb: [28, 30], ret: 2, pie: 45 },
+  { n: 'Élevé', px: 1.05e6, pr: 2, om: 1536, loin: 410, pas: 26, traf: 1, arb: [72, 52], ret: 1, pie: 95 },
+  { n: 'Max', px: 2e6, pr: 2, om: 2048, loin: 410, pas: 26, traf: 1, arb: [110, 70], ret: 1, pie: 95 }
+];
+const perfDe = o => PERF[qualite(o || { monde: 'nantes' })];
 const mouille = m => m === 'pluie' || m === 'eclaircie';
 // Valeurs partagées par toutes les matières
-const U_ = { t: { value: 0 }, L: { value: null }, S: { value: null }, la: { value: null }, laC: { value: null }, tR: { value: null }, mR: { value: null }, r: { value: 0 }, w: { value: 0 } };
+const U_ = { t: { value: 0 }, L: { value: null }, S: { value: null }, la: { value: null }, laC: { value: null }, tR: { value: null }, mR: { value: null }, r: { value: 0 }, w: { value: 0 }, pi: { value: 95 } };
 function uPart(ciel) { if (!U_.L.value) { U_.L.value = new THREE.Color(); U_.S.value = new THREE.Vector3(0, 1, 0); U_.la.value = [...Array(8)].map(() => new THREE.Vector4(0, -99, 0, 0)); U_.laC.value = new THREE.Color('#ffb765'); U_.mR.value = new THREE.Matrix4(); const n = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat); n.needsUpdate = true; U_.noir = n; U_.tR.value = n; } return U_; }
 const BRUIT_GL = `
 float ha_(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }

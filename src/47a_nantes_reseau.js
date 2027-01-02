@@ -1,7 +1,7 @@
 // ─── Nantes 1/2 : les vraies rues (données © les contributeurs d'OpenStreetMap, licence ODbL) ───
 // L'appli télécharge les rues une fois, puis les immeubles par carrés autour de la voiture, et garde tout sur le téléphone.
 // Décor à Nantes : « mini » (le plus léger), « forme » (vraies formes et hauteurs, façades dessinées), « photo » (photos de rue posées sur les murs, très gourmand)
-const decorN = () => { const d = S.set.nan?.decor || 'forme'; return NAN.id === 'mc' && d === 'photo' ? 'forme' : d; };
+const decorN = () => { if (S.set.rendu === 'leger') return 'mini'; const d = S.set.nan?.decor || 'forme'; return NAN.id === 'mc' && d === 'photo' ? 'forme' : d; };
 // Une image déjà envoyée à la carte graphique n'a plus besoin de sa copie en mémoire
 const VIDE1 = new Uint8Array(4);
 function allege(t) { t.onUpdate = () => { const i = t.image; if (i.getContext) i.width = i.height = 1; else t.image = { data: VIDE1, width: 1, height: 1 }; t.onUpdate = null; }; return t; }
